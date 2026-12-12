@@ -66,7 +66,37 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     'navigation.html': ['Naviguer dans le site', 'index.html'],
     'plan-du-site.html': ['Plan du site', 'navigation.html']
   };
-  /* Version française seule pour l’instant : pas de table de titres traduits. */
+  if (EN) T = {
+    'index.html': ['Home', null],
+    'disciplines.html': ['The events', 'index.html'],
+    'epreuves/arbalete-match-10m.html': ['Match crossbow 10 m', 'disciplines.html'],
+    'epreuves/arbalete-match-30m.html': ['Match crossbow 30 m', 'disciplines.html'],
+    'epreuves/arbalete-field-18m.html': ['Field crossbow 18 m', 'disciplines.html'],
+    'epreuves/arbalete-field-ir900.html': ['Field crossbow IR 900', 'disciplines.html'],
+    'epreuves/arbalete-field-10m.html': ['Field crossbow 10 m (shooting school)', 'disciplines.html'],
+    'debuter.html': ['Getting started with the crossbow', 'index.html'],
+    'match-play.html': ['Match Play', 'disciplines.html'],
+    'ma-categorie.html': ['My category', 'disciplines.html'],
+    'competitions.html': ['Competitions', 'disciplines.html'],
+    'technique.html': ['Technique', 'index.html'],
+    'armement.html': ['Spanning', 'technique.html'],
+    'position-debout.html': ['The standing position', 'technique.html'],
+    'position-genou.html': ['The kneeling position', 'technique.html'],
+    'visee.html': ['Aiming', 'technique.html'],
+    'lacher.html': ['The release', 'technique.html'],
+    'outils.html': ['My tools', 'index.html'],
+    'outils/minuterie.html': ['The end timer', 'outils.html'],
+    'outils/feuille-de-marque.html': ['The score sheet', 'outils.html'],
+    'outils/carnet.html': ['The training logbook', 'outils.html'],
+    'outils/plan-de-saison.html': ['My season plan', 'outils.html'],
+    'materiel.html': ['Equipment', 'index.html'],
+    'securite.html': ['Safety', 'index.html'],
+    'reglements.html': ['The rules', 'index.html'],
+    'questions-frequentes.html': ['FAQ', 'index.html'],
+    'a-propos.html': ['About', 'index.html'],
+    'navigation.html': ['Finding your way', 'index.html'],
+    'plan-du-site.html': ['Site map', 'navigation.html']
+  };
 
   if (window.MTS_ES && window.MTS_ESD) for (var _k in T) if (T[_k] && T[_k][0]) T[_k][0] = window.MTS_ESD(T[_k][0]);
   if (window.MTS_IT && window.MTS_ITD) for (var _k3 in T) if (T[_k3] && T[_k3][0]) T[_k3][0] = window.MTS_ITD(T[_k3][0]);
