@@ -208,7 +208,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     var rgd = add('https://guide.montirsportif.com/' + ((document.documentElement.lang || 'fr').slice(0, 2) === 'fr' ? '' : (document.documentElement.lang || 'fr').slice(0, 2) + '/'), ({ fr: 'Le guide', en: 'The guide', de: 'Wegweiser', es: 'La guía', it: 'La guida', pt: 'O guia' }[(document.documentElement.lang || 'fr').slice(0, 2)] || 'Le guide') + ' ↗'); rgd.target = '_blank'; rgd.rel = 'noopener';
     var rp = add('https://pistol.montirsportif.com/', MTS_L('Le site Pistolet ↗', 'The Pistol site (in French) ↗')); rp.target = '_blank'; rp.rel = 'noopener';
     var rh = add('https://handi.montirsportif.com/', MTS_L('Le site Handi ↗', 'The Handi site (in French) ↗')); rh.target = '_blank'; rh.rel = 'noopener';
-    var rc = add('https://club.montirsportif.com/', MTS_L('Le site Club ↗', 'The Club site (in French) ↗')); rc.target = '_blank'; rc.rel = 'noopener'; var riau = add('https://iau.montirsportif.com/', MTS_L('Le site Arbalète ↗', 'The Crossbow site (in French) ↗')); riau.target = '_blank'; riau.rel = 'noopener'; var rpv = add('https://prov.montirsportif.com/', MTS_L('Le site Prov ↗', 'The Prov site (in French) ↗')); rpv.target = '_blank'; rpv.rel = 'noopener';
+    var rc = add('https://club.montirsportif.com/', MTS_L('Le site Club ↗', 'The Club site (in French) ↗')); rc.target = '_blank'; rc.rel = 'noopener'; var riau = add('https://iau.montirsportif.com/', MTS_L('Le site Arbalète ↗', 'The Crossbow site ↗')); riau.target = '_blank'; riau.rel = 'noopener'; var rpv = add('https://prov.montirsportif.com/', MTS_L('Le site Prov ↗', 'The Prov site (in French) ↗')); rpv.target = '_blank'; rpv.rel = 'noopener';
     var ra = add('https://actu.montirsportif.com/', MTS_L('Le site Actu ↗', 'The Actu site (in French) ↗')); ra.target = '_blank'; ra.rel = 'noopener';
     document.body.appendChild(m);
 
@@ -361,7 +361,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     ['tar', 'TAR', MTS_L('Tir aux armes réglementaires', 'Service arms shooting (in French)'), 'picto-tar-fftir.png'],
     ['handi', 'Handi', MTS_L('Handi-tir et para-tir', 'Disability and para shooting (in French)'), 'picto-handy.png'],
     ['juge', 'Juge', MTS_L('Le juge-arbitre', 'Refereeing (in French)'), 'picto-juge.png'],
-    ['club', 'Club', MTS_L('La vie du club', 'Club life (in French)'), 'picto-club.png'], ['iau', MTS_L('Arbalète', 'Crossbow'), MTS_L('L’arbalète IAU : match et field', 'IAU crossbow (in French)'), 'picto-arbalete.png'], ['prov', 'Prov', MTS_L('Les matchs en Provence', 'Matches in Provence (in French)'), 'picto-prov.png'],
+    ['club', 'Club', MTS_L('La vie du club', 'Club life (in French)'), 'picto-club.png'], ['iau', MTS_L('Arbalète', 'Crossbow'), MTS_L('L’arbalète IAU : match et field', 'IAU crossbow: match and field'), 'picto-arbalete.png'], ['prov', 'Prov', MTS_L('Les matchs en Provence', 'Matches in Provence (in French)'), 'picto-prov.png'],
     ['thot', 'Thot', MTS_L('Le dieu égyptien de l’écriture', 'The Egyptian god of writing (in French)'), 'picto-thot.png'],
     ['actu', 'Actu', MTS_L('L’actualité du tir sportif', 'Sport shooting news (in French)'), 'picto-actu.png']
   ];
