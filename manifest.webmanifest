@@ -1,0 +1,43 @@
+{
+  "name": "MonTirSportif – Arbalète",
+  "short_name": "Arbalète",
+  "description": "L’arbalète IAU – MonTirSportif : épreuves match et field, débuter, matériel, sécurité. Utilisable même sans réseau.",
+  "lang": "fr",
+  "start_url": "./?source=appli",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9ecf0",
+  "theme_color": "#e9ecf0",
+  "icons": [
+    {
+      "src": "img/app/icone-192-v2.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/app/icone-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/app/icone-maskable-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Les épreuves",
+      "url": "disciplines.html"
+    },
+    {
+      "name": "Sécurité",
+      "url": "securite.html"
+    },
+    {
+      "name": "Questions fréquentes",
+      "url": "questions-frequentes.html"
+    }
+  ]
+}
