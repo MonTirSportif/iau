@@ -46,6 +46,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     'debuter.html': ['Débuter à l’arbalète', 'index.html'],
     'materiel.html': ['Le matériel', 'index.html'],
     'securite.html': ['Sécurité', 'index.html'],
+    'reglements.html': ['Les règlements', 'index.html'],
     'questions-frequentes.html': ['Questions fréquentes', 'index.html'],
     'a-propos.html': ['À propos', 'index.html'],
     'navigation.html': ['Naviguer dans le site', 'index.html'],

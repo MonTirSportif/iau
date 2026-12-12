@@ -16,6 +16,7 @@ var PRECACHE = [
   "navigation.html",
   "plan-du-site.html",
   "questions-frequentes.html",
+  "reglements.html",
   "securite.html",
   "offline.html",
   "img/icones.svg",
