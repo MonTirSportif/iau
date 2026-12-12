@@ -14,6 +14,7 @@
 <link rel="canonical" href="https://iau.montirsportif.com/de/outils/feuille-de-marque.html">
 <link rel="alternate" hreflang="fr" href="https://iau.montirsportif.com/outils/feuille-de-marque.html">
 <link rel="alternate" hreflang="en" href="https://iau.montirsportif.com/en/outils/feuille-de-marque.html">
+<link rel="alternate" hreflang="es" href="https://iau.montirsportif.com/es/outils/feuille-de-marque.html">
 <link rel="alternate" hreflang="de" href="https://iau.montirsportif.com/de/outils/feuille-de-marque.html">
 <link rel="alternate" hreflang="x-default" href="https://iau.montirsportif.com/outils/feuille-de-marque.html">
 <meta property="og:type" content="website">
@@ -124,7 +125,7 @@ $('fm-t').addEventListener('keydown',function(e){var t=e.target.closest('td.a');
 var keys='X 10 9 8 7 6 5 4 3 2 1 M'.split(' ');$('fm-keys').innerHTML=keys.map(function(k){return'<button type="button" class="k'+k+'" data-v="'+k+'">'+k+'</button>';}).join('');
 $('fm-keys').addEventListener('click',function(e){var b=e.target.closest('button');if(b)put(b.getAttribute('data-v'));});
 $('fm-effacer').onclick=function(){put(null);};$('fm-print').onclick=function(){window.print();};
-$('fm-csv').onclick=function(){var p=prog(),rows=[['Schütze',st.nom],['Date',st.date],['Ort',st.lieu],[]],h=['Entfernung','Passe'];for(var a=0;a<p.a;a++)h.push('F'+(a+1));h.push('Passensumme');rows.push(h);var n=0;
+$('fm-csv').onclick=function(){var p=prog(),rows=[['Schütze',st.nom],['Datum',st.date],['Ort',st.lieu],[]],h=['Entfernung','Passe'];for(var a=0;a<p.a;a++)h.push('F'+(a+1));h.push('Passensumme');rows.push(h);var n=0;
 p.d.forEach(function(dd,di){for(var v=0;v<dd[1];v++){n++;var r=[dd[0],n],s=0;for(var a=0;a<p.a;a++){var q=st.v[di+'-'+v+'-'+a];r.push(q==null?'':q);s+=val(q);}r.push(s);rows.push(r);}});rows.push([]);rows.push(['Summe',$('fm-total').textContent,'X',$('fm-x').textContent,'10er',$('fm-10').textContent]);csvDl('schreibzettel-'+(st.date||'')+'.csv',rows);};
 $('fm-raz').onclick=function(){if(Object.keys(st.v).length&&!confirmRaz())return;st.v={};sel=null;save();render();};
 function confirmRaz(){var b=$('fm-raz');if(b.dataset.c){delete b.dataset.c;b.textContent='Neuer Zettel';return true;}b.dataset.c=1;b.textContent='Zum Löschen erneut tippen';setTimeout(function(){delete b.dataset.c;b.textContent='Neuer Zettel';},3000);return false;}
