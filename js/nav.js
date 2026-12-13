@@ -176,7 +176,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     if (!bar || !nav) return;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'burger'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'mnav');
-    b.innerHTML = ico('menu') + 'Menu';
+    b.innerHTML = ico('menu') + '<span class="bl">Menu</span>';
     bar.appendChild(b);
 
     var m = document.createElement('div'); m.className = 'mnav'; m.id = 'mnav'; m.hidden = true;
