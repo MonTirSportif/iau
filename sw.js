@@ -1,6 +1,6 @@
 /* MonTirSportif – site Arbalète : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-iau-2026-12-13-stab2';
+var VERSION = 'mts-iau-2026-12-13-stab2-nouveautes';
 var PRECACHE = [
   "./",
   "a-propos.html",
@@ -25,6 +25,7 @@ var PRECACHE = [
   "outils/minuterie.html",
   "outils/plan-de-saison.html",
   "plan-du-site.html",
+  "c-est-nouveau.html",
   "position-debout.html",
   "position-genou.html",
   "questions-frequentes.html",
