@@ -361,6 +361,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     ['tar', 'TAR', MTS_L('Tir aux armes réglementaires', 'Service arms shooting (in French)'), 'picto-tar-fftir.png'],
     ['handi', 'Handi', MTS_L('Handi-tir et para-tir', 'Disability and para shooting (in French)'), 'picto-handy.png'],
     ['juge', 'Juge', MTS_L('Le juge-arbitre', 'Refereeing (in French)'), 'picto-juge.png'],
+    ['qcm', 'QCM', MTS_L('Les QCM du tir sportif', 'Quizzes (in French)'), 'picto-qcm.png'],
     ['club', 'Club', MTS_L('La vie du club', 'Club life (in French)'), 'picto-club.png'], ['iau', MTS_L('Arbalète', 'Crossbow'), MTS_L('L’arbalète IAU : match et field', 'IAU crossbow: match and field'), 'picto-arbalete.png'], ['prov', 'Prov', MTS_L('Les matchs en Provence', 'Matches in Provence (in French)'), 'picto-prov.png'],
     ['thot', 'Thot', MTS_L('Le dieu égyptien de l’écriture', 'The Egyptian god of writing (in French)'), 'picto-thot.png'],
     ['actu', 'Actu', MTS_L('L’actualité du tir sportif', 'Sport shooting news (in French)'), 'picto-actu.png']
@@ -389,7 +390,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     for (var i = 0; i < S.length; i++) if (S[i][0] === h) return S[i][0];
     var t = (sw.querySelector('.on') || sw).textContent || '';
     for (var j = 0; j < S.length; j++) if (t.indexOf(S[j][1]) >= 0) return S[j][0];
-    var m = location.pathname.match(/\/(pistol|prep|rifle|edt|sq|thot|tar|handi|juge|club|iau|prov|actu)\//); return m ? m[1] : 'pistol';
+    var m = location.pathname.match(/\/(pistol|prep|rifle|edt|sq|thot|tar|handi|juge|qcm|club|iau|prov|actu)\//); return m ? m[1] : 'pistol';
   }
   function build() {
     var sw = document.querySelector('.crumbs .site-sw');
