@@ -1,6 +1,6 @@
 /* MonTirSportif – site Arbalète : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-iau-2026-12-21-feuilles-compte';
+var VERSION = 'mts-iau-2026-12-21-carnet-plan-compte';
 var PRECACHE = [
   "./",
   "a-propos.html",
@@ -49,6 +49,7 @@ var PRECACHE = [
   "img/logo.webp",
   "img/picto-arbalete.webp",
   "js/listen.js?v=20261212iau",
+  "js/compte-sync.js?v=20261221",
   "js/nav.js?v=20261213stabq14",
   "js/search.js?v=20261212iauq14",
   "js/share.js?v=20261212iauq14",
