@@ -135,7 +135,7 @@ function speak(x,force){if(!x||!SS||(!force&&!$('mt-voix').checked))return;try{v
 function hush(){try{if(SS)speechSynthesis.cancel();}catch(e){}}
 function unlock(){if(!SS||unlock.done)return;unlock.done=1;try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}}
 function dur(s){return s>=3600?'une heure trente':s>=120?Math.round(s/60)+' minutes':s>=60?'une minute':s+' secondes';}
-$('mt-test').onclick=function(){unlock();hush();speak('En place. Tirez. Cessez le tir.',true);};
+$('mt-test').onclick=function(){unlock();hush();speak('Bonjour, ceci est la voix de Mon Tir Sportif, elle me guide dans mon entraînement. Mon Tir Sportif vous remercie de votre confiance.',true);};
 function cfg(){var c=Object.assign({},P[mode.value]);if(mode.value==='lib')c.t=Math.max(1,+libIn.value||3)*60;return c;}
 function fmt(s){s=Math.max(0,Math.ceil(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x;}
 function beep(n,len){if(!$('mt-son').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var t=ac.currentTime;for(var i=0;i<n;i++){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=1500;o.connect(g);g.connect(ac.destination);var s=t+i*((len||.6)+.35);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.5,s+.02);g.gain.setValueAtTime(.5,s+(len||.6));g.gain.exponentialRampToValueAtTime(.0001,s+(len||.6)+.05);o.start(s);o.stop(s+(len||.6)+.08);}}catch(e){}}
