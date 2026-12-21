@@ -33,9 +33,38 @@
 <meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="../../img/app/apple-touch-icon-v2.png">
 <link rel="preload" href="https://pistol.montirsportif.com/fonts/luciole-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/site.css?v=20261222verif">
+<link rel="stylesheet" href="../../css/site.css?v=20261222b">
 <style>.view{display:block!important}.subnav{max-width:1100px;margin:1rem auto 0;padding:0 1rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.subnav span{color:var(--mut);font-size:.85rem;margin-right:.3rem}.subnav a{font-size:.85rem;text-decoration:none;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.3rem .75rem}.subnav a.on{background:#2c6fb7;border-color:#2c6fb7;color:#fff}table.carac td:first-child{width:32%;white-space:normal}.yt{position:relative;max-width:760px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 2px 10px rgba(0,0,0,.12)}.yt iframe,.yt-btn,.yt-btn img{position:absolute;inset:0;width:100%;height:100%;border:0}.yt-btn{padding:0;cursor:pointer;background:#000}.yt-btn img{object-fit:cover}.yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:4.2rem;height:3rem;border-radius:14px;background:#c4302b;color:#fff;display:grid;place-items:center;font-size:1.4rem;transition:transform .15s}.yt-btn:hover .yt-play{transform:translate(-50%,-50%) scale(1.08)}.yt-link{font-size:.9rem;margin-top:.5rem}.vt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:1rem}.vt{margin:0}.vt .yt{margin:0;max-width:none}.vt figcaption{font-size:.85rem;margin-top:.35rem;line-height:1.35}</style>
 <style>details.sec-more{margin-top:.6rem}details.sec-more>summary{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1.1rem;border:1px solid var(--line);border-radius:99px;background:var(--card);font-weight:600;color:var(--acc)}details.sec-more>summary::after{display:none}details.sec-more[open]>summary{margin-bottom:.8rem}details.sec-more[open]>summary .sm-o{display:none}details.sec-more:not([open])>summary .sm-c{display:none}@media print{details.sec-more>*{display:block}}</style>
+<style>
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem;margin:1rem 0}
+.tool label{display:block;font-size:.9rem;margin:.3rem 0}
+.tool input,.tool select,.tool textarea{font:inherit;padding:.45rem .55rem;border:1px solid var(--line);border-radius:10px;background:var(--bg,#fff);color:inherit;width:100%;box-sizing:border-box}
+.tool .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem}
+.tool .btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.tool button{font:inherit;padding:.55rem 1rem;border-radius:99px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
+.tool button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.tool button:disabled{opacity:.45;cursor:default}
+.mt-disp{border-radius:18px;text-align:center;padding:1.2rem .5rem;color:#fff;background:#b3261e;transition:background .3s}
+.mt-disp.go{background:#1e7a34}.mt-disp.warn{background:#d9a400;color:#1b2430}.mt-disp.idle{background:#5a6676}
+.mt-time{font:700 clamp(4rem,20vw,9rem)/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.mt-phase{font-size:1.3rem;font-weight:600;margin-top:.3rem}.mt-info{font-size:1rem;opacity:.9;margin-top:.3rem}
+.mt-feux{display:flex;gap:.7rem;justify-content:center;margin:.1rem 0 .5rem}.mt-feux span{width:2.3rem;height:2.3rem;border-radius:50%;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.55);transition:background .2s,box-shadow .2s}.mt-feux .r.on{background:#ff3b30;box-shadow:0 0 16px #ff3b30}.mt-feux .j.on{background:#ffd60a;box-shadow:0 0 16px #ffd60a}.mt-feux .v.on{background:#34c759;box-shadow:0 0 16px #34c759}.mt-feu{font-size:.95rem;font-weight:700;margin-top:.3rem}.mt-disp:fullscreen .mt-feux span{width:5rem;height:5rem}
+.mt-disp:fullscreen{display:flex;flex-direction:column;justify-content:center}
+.mt-car{margin:.6rem 0}.mt-car h3{font-size:1rem;margin:.2rem 0 .4rem}.mt-car table{width:100%;border-collapse:collapse;font-size:.92rem}.mt-car th,.mt-car td{border:1px solid var(--line);padding:.35rem .55rem;text-align:left;vertical-align:top}.mt-car th{width:34%;font-weight:600;background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.mt-vox{border:1px solid var(--line);border-radius:14px;padding:.4rem .8rem .6rem;margin:.6rem 0}.mt-vox legend{font-weight:600;padding:0 .3rem}.mt-vox input[type=range]{padding:0}
+.fm-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.fm-table th,.fm-table td{border:1px solid var(--line);padding:.35rem;text-align:center}
+.fm-table td.a{cursor:pointer;min-width:2.6rem;font-weight:600}.fm-table td.a.sel{outline:3px solid var(--acc);outline-offset:-3px}
+.fm-table tr.dist td{background:var(--acc);color:#fff;font-weight:600;text-align:left}
+.fm-keys{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;position:sticky;bottom:.5rem;background:var(--card);padding:.5rem;border:1px solid var(--line);border-radius:14px;margin-top:.8rem}
+.fm-keys button{font:700 1.15rem system-ui;padding:.65rem 0;border-radius:10px;border:1px solid var(--line);cursor:pointer}
+.k10,.kX{background:#f7d22a;color:#1b2430}.k9{background:#f7d22a;color:#1b2430}.k8,.k7{background:#e5473d;color:#fff}.k6,.k5{background:#3aa0dc;color:#fff}.k4,.k3{background:#1b2430;color:#fff}.k2,.k1{background:#fff;color:#1b2430}.kM{background:#eee;color:#1b2430}
+.fm-tot{display:flex;flex-wrap:wrap;gap:1rem;font-size:1.05rem;margin:.6rem 0}.fm-tot b{font-size:1.4rem}
+.list-item{border-top:1px solid var(--line);padding:.6rem 0;display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start}
+.list-item small{color:var(--mut)}
+@media print{.tool .btns,.fm-keys,.no-print{display:none!important}.tool{border:0;padding:0}}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MonTirSportif – Arbalète", "item": "https://iau.montirsportif.com/pt/"}, {"@type": "ListItem", "position": 2, "name": "Temporizador de séries para a besta", "item": "https://iau.montirsportif.com/pt/outils/minuterie.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Temporizador de séries para a besta", "description": "Temporizador de séries para besta field e match: 20 s para tomar posição, 3 ou 2 minutos por série, aviso aos 30 s, os sinais sonoros do regulamento.", "inLanguage": "pt-PT", "mainEntityOfPage": "https://iau.montirsportif.com/pt/outils/minuterie.html", "url": "https://iau.montirsportif.com/pt/outils/minuterie.html", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "MonTirSportif", "url": "https://www.montirsportif.com/"}, "publisher": {"@type": "Organization", "name": "MonTirSportif", "url": "https://www.montirsportif.com/", "logo": {"@type": "ImageObject", "url": "https://pistol.montirsportif.com/img/logo.png"}}}</script>
 <style>
@@ -71,30 +100,39 @@
 <header><div class="bar"><a class="logo" href="../index.html" aria-label="MonTirSportif Besta — início"><img src="../../img/logo.webp" alt="MonTirSportif" width="700" height="449"></a>
 <nav id="nav"><a href="../index.html" style="--navc:#e5473d">Início</a><a href="../disciplines.html" style="--navc:#2c6fb7">As provas</a><a href="../debuter.html" style="--navc:#c2410c">Começar</a><a href="../technique.html" style="--navc:#c2410c">Técnica</a><a href="../outils.html" class="on" style="--navc:#12938a">As minhas ferramentas</a><a href="../materiel.html" style="--navc:#12938a">Material</a><a href="../securite.html" style="--navc:#5a6676">Segurança</a><a href="../reglements.html" style="--navc:#7656d6">Regulamentos</a><a href="../questions-frequentes.html" style="--navc:#44546a">Perguntas frequentes</a></nav><button type="button" class="srch-btn" id="srch-btn" aria-label="Pesquisar no site" title="Pesquisar (tecla /)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Pesquisar</span></button></div></header>
 <main class="view" id="minuterie" style="--acc:#12938a"><div class="theme-head"><img class="th-illus" src="../../img/illus/crossbow-12938a.svg" alt="" width="400" height="300"><a class="back" href="../index.html">← Voltar</a><button type="button" class="print-btn" onclick="window.print()" title="Imprimir esta página ou guardá-la em PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir</button><div class="kicker"><a href="../outils.html" style="color:inherit;text-decoration:none">As minhas ferramentas</a></div><h1>Temporizador de séries para a besta</h1>
-<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-22">Atualizado em 22 de dezembro de 2026</time></p><p class="lead">Treinar em condições de competição: a série atira-se ao ritmo dos sinais do diretor de tiro.</p><nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#mt-outil">O temporizador de séries</a><span> — Ferramenta</span></li><li><a href="#mt-signaux">Os sinais do diretor de tiro</a><span> — Lembrete</span></li></ul></nav></div><section id="mt-outil" class="first"><div class="kicker">Ferramenta</div><h2>O temporizador de séries</h2><p>Reproduz o desenrolar de uma série em competição: tempo para tomar posição, luz verde, aviso 30 segundos antes do fim e depois fim do tiro, com os sinais sonoros do regulamento field. Põe o telemóvel perto de ti, com o ecrã visível, e atira como em competição.</p><div class="tool">
+<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-22">Atualizado em 22 de dezembro de 2026</time></p><p class="lead">Treinar em condições de competição: a série atira-se ao ritmo dos sinais do diretor de tiro.</p><nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#mt-outil">O temporizador de séries</a><span> — Ferramenta</span></li><li><a href="#mt-signaux">Os sinais do diretor de tiro</a><span> — Lembrete</span></li><li><a href="#mt-temps">Os tempos por prova</a><span> — Lembrete</span></li></ul></nav></div><section id="mt-outil" class="first"><div class="kicker">Ferramenta</div><h2>O temporizador de séries</h2><p>Reproduz o desenrolar de uma série em competição: tempo para tomar posição, luz verde, aviso 30 segundos antes do fim e fim do tiro, com os sinais sonoros e as luzes do regulamento field. Ponha o telemóvel perto de si, com o ecrã visível, e atire como em competição.</p><div class="tool">
 <div class="row">
-<label>Programa<select id="mt-mode">
-<option value="fe">Field ao ar livre: série de 3 virotes em 3 min</option>
-<option value="fs">Field em sala: série de 3 virotes em 2 min</option>
+<label>Disciplina<select id="mt-mode">
+<option value="fe">IR 900 (field ao ar livre): série de 3 virotes em 3 min</option>
+<option value="fs">IR 600 (18 m em sala): série de 3 virotes em 2 min</option>
+<option value="i3">IR 300 (10 m em sala, escola de tiro): série de 3 virotes em 3 min</option>
 <option value="f4">Field em sala: série de 4 virotes em 3 min</option>
-<option value="ee">Field: ensaios ao ar livre, 5 min por série</option>
-<option value="es">Field: ensaios em sala, 3 min por série</option>
+<option value="ee">IR 900: ensaios, 5 min por série</option>
+<option value="es">IR 600: ensaios, 3 min por série</option>
+<option value="i3e">IR 300: ensaios, 4 min por série</option>
 <option value="mp">Match Play: série de duelo, 3 min (2 min em sala)</option>
 <option value="m10">Match 10 m: 40 tiros em 1 h 30</option>
 <option value="m30">Match 30 m: uma posição, 1 h 30</option>
+<option value="mx">Equipa mista: 30 tiros de pé em 1 h</option>
 <option value="lib">Livre</option>
 </select></label>
 <label>Número de séries<input type="number" id="mt-n" min="1" max="60" value="10"></label>
 <label id="mt-l1" hidden>Duração (min)<input type="number" id="mt-libre" min="1" max="180" value="3" disabled></label>
 <label><input type="checkbox" id="mt-son" checked style="width:auto"> Sinais sonoros</label>
 </div>
-<div class="mt-disp idle" id="mt-disp" role="timer" aria-live="off"><div class="mt-time" id="mt-time">3:00</div><div class="mt-phase" id="mt-phase">Pronto</div><div class="mt-info" id="mt-info">Série 1</div></div>
+<fieldset class="mt-vox"><legend>Voz</legend>
+<div class="row"><label><input type="checkbox" id="mt-voix" checked style="width:auto"> Anunciar as fases</label><label><input type="checkbox" id="mt-decompte" checked style="width:auto"> Anunciar o tempo restante</label></div>
+<div class="row"><label>Voz<select id="mt-vsel"><option value="">Voz portuguesa predefinida</option></select></label><label>Velocidade <span id="mt-rate-v">1</span><input type="range" id="mt-rate" min="0.6" max="1.4" step="0.05" value="1"></label><label>Volume <span id="mt-vol-v">100 %</span><input type="range" id="mt-vol" min="0.2" max="1" step="0.05" value="1"></label><label>&nbsp;<button type="button" id="mt-test">🔊 Testar a voz</button></label></div>
+<p class="note" id="mt-vnote" hidden>A voz não está disponível neste navegador: só se ouvirão os sinais sonoros.</p>
+</fieldset>
+<div class="mt-disp idle" id="mt-disp" role="timer" aria-live="off"><div class="mt-feux" aria-hidden="true"><span class="r"></span><span class="j"></span><span class="v"></span></div><div class="mt-time" id="mt-time">3:00</div><div class="mt-phase" id="mt-phase">Pronto</div><div class="mt-info" id="mt-info">Série 1</div><div class="mt-feu" id="mt-feu">Luzes apagadas</div></div>
 <div class="btns"><button class="pri" id="mt-go">Iniciar</button><button id="mt-pause" disabled>Pausa</button><button id="mt-next">Série seguinte</button><button id="mt-reset">Repor</button><button id="mt-fs">Ecrã inteiro</button></div>
+<div class="mt-car" id="mt-car" aria-live="polite"></div>
 <p class="note no-print" id="mt-aide"></p>
-</div></section><section id="mt-signaux"><div class="kicker">Lembrete</div><h2>Os sinais do diretor de tiro</h2><table tabindex="0"><thead><tr><th>Sinal</th><th>Significado</th></tr></thead><tbody><tr><td>2 sinais</td><td>Chamada à linha de tiro (20 s para tomar posição)</td></tr><tr><td>1 sinal</td><td>Início do tiro</td></tr><tr><td>Luz amarela</td><td>Faltam 30 segundos</td></tr><tr><td>3 sinais</td><td>Ir aos alvos</td></tr><tr><td>4 sinais ou mais</td><td>Perigo: cessar fogo</td></tr></tbody></table><p class="note">Artigo 321 do regulamento IAU field. Os sinais sonoros prevalecem sobre as luzes.</p></section><div class="nextnav"><a href="../outils.html"><small>← Voltar</small><b>As minhas ferramentas</b></a><a class="r" href="feuille-de-marque.html"><small>Ferramenta seguinte →</small><b>A folha de pontuação</b></a></div><p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://iau.montirsportif.com/pt/outils/minuterie.html</p></main>
+</div></section><section id="mt-signaux"><div class="kicker">Lembrete</div><h2>Os sinais do diretor de tiro</h2><table tabindex="0"><thead><tr><th>Apito</th><th>Luzes</th><th>Significado</th></tr></thead><tbody><tr><td>2 apitos</td><td>Vermelha (o cronómetro arranca)</td><td>Chamada: preparação antes do tiro, 20 s, não se atira</td></tr><tr><td>1 apito</td><td>Verde</td><td>Tiro</td></tr><tr><td>—</td><td>Amarela</td><td>Faltam 30 s</td></tr><tr><td>2 apitos</td><td>Vermelha</td><td>Fim do tiro</td></tr><tr><td>3 apitos</td><td>Apagadas</td><td>Resultado: vai-se aos alvos</td></tr><tr><td>4 apitos ou mais</td><td>—</td><td>Segurança: cessar o tiro de imediato (art. 321.3)</td></tr><tr><td>1 apito</td><td>—</td><td>Retoma do tiro depois de uma paragem (art. 321.3)</td></tr></tbody></table><p>A chamada (2 apitos, luz vermelha e cronómetro) faz-se 40 s depois do regresso do último atirador (art. 321). Com sinal sonoro, cada série é anunciada antes dos 2 apitos, por exemplo «série de prova 10».</p><p class="note">Artigo 321 do regulamento IAU field. Os sinais sonoros prevalecem sobre as luzes.</p></section><section id="mt-temps"><div class="kicker">Lembrete</div><h2>Os tempos por prova</h2><table tabindex="0"><thead><tr><th>Prova</th><th>Séries</th><th>Tempo por série</th></tr></thead><tbody><tr><td rowspan="2">10 m em sala, escola de tiro (IR 300)</td><td>Ensaios: 2 de 3 virotes</td><td>240 s (4 min)</td></tr><tr><td>Prova: 10 de 3 virotes</td><td>180 s (3 min)</td></tr><tr><td rowspan="2">18 m em sala (IR 600)</td><td>Ensaios: 2 de 3 virotes</td><td>180 s (3 min)</td></tr><tr><td>Prova: 20 de 3 virotes</td><td>120 s (2 min)</td></tr><tr><td rowspan="3">IR 900</td><td>1.ª distância, ensaios: 2 de 3 virotes</td><td>300 s (5 min)</td></tr><tr><td>2.ª e 3.ª distâncias, ensaios: 2 de 3 virotes</td><td>300 s (5 min)</td></tr><tr><td>Prova, por distância: 10 de 3 virotes</td><td>180 s (3 min)</td></tr></tbody></table><p class="note">Antes de cada série, 20 s de preparação (2 apitos, luz vermelha).</p></section><div class="nextnav"><a href="../outils.html"><small>← Voltar</small><b>As minhas ferramentas</b></a><a class="r" href="commandements.html"><small>Ferramenta seguinte →</small><b>Os comandos da final</b></a></div><p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://iau.montirsportif.com/pt/outils/minuterie.html</p></main>
 <footer>
   <img class="footlogo" src="../../img/logo.webp" alt="MonTirSportif" width="700" height="449">
-  <p><b>MonTirSportif</b> — A paixão pelo tiro e pela partilha. Escreve-nos: <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
+  <p><b>MonTirSportif</b> — A paixão pelo tiro e pela partilha. Escreva-nos: <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
   <p class="foot-links"><a href="../plan-du-site.html">Mapa do site</a> · <a href="../securite.html">Segurança</a> · <a href="../questions-frequentes.html">Perguntas frequentes</a> · <a href="../a-propos.html">Sobre</a> · <a href="https://pistol.montirsportif.com/pt/bensport.html" target="_blank" rel="noopener">bensport</a></p>
 <div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/pt/mentions-legales.html">Aviso legal</a> · <a href="https://pistol.montirsportif.com/pt/confidentialite.html">Privacidade e cookies</a></p></div>
 <script src="https://pistol.montirsportif.com/js/footer-commun.js" defer></script>
@@ -105,40 +143,74 @@ if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
 <script src="../../js/share.js?v=20261222verif"></script>
 <script>document.querySelectorAll(".yt").forEach(function(w){var b=w.querySelector(".yt-btn");if(!b||w.dataset.bound)return;w.dataset.bound=1;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+w.dataset.id+"?autoplay=1&rel=0";f.title="Vidéo";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;w.innerHTML="";w.appendChild(f);});});</script>
-<script src="../../js/i18n-pt.js?v=20261212iau"></script>
-<script src="../../js/nav.js?v=20261222verif"></script>
-<script src="../../js/search.js?v=20261222verif" data-base="../../" data-index="js/search-index-pt.js"></script>
+<script src="../../js/i18n-pt.js?v=20261222b"></script>
+<script src="../../js/nav.js?v=20261222b"></script>
+<script src="../../js/search.js?v=20261222b" data-base="../../" data-index="js/search-index-pt.js"></script>
 <script src="../../js/listen.js?v=20261212iau"></script>
 <script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var t=document.getElementById(h);if(!t)return;if(t.tagName==="SECTION"){var m=t.querySelector(":scope>details.sec-more");if(m)m.open=true;}var d=t.closest("details");while(d){d.open=true;d=d.parentElement&&d.parentElement.closest("details");}if(t.tagName!=="SECTION")setTimeout(function(){t.scrollIntoView();},0);}window.addEventListener("hashchange",o);if(document.readyState!=="loading")o();else document.addEventListener("DOMContentLoaded",o);})();</script>
 <script>(function(){
-var P={fe:{prep:20,t:180,w:30,lab:'Série'},fs:{prep:20,t:120,w:30,lab:'Série'},f4:{prep:20,t:180,w:30,lab:'Série'},ee:{prep:20,t:300,w:30,lab:'Série de ensaio'},es:{prep:20,t:180,w:30,lab:'Série de ensaio'},mp:{prep:20,t:180,w:30,lab:'Série de duelo'},m10:{prep:0,t:5400,w:600,w2:300,lab:'Match'},m30:{prep:0,t:5400,w:600,w2:300,lab:'Posição'},lib:{prep:20,t:180,w:30,lab:'Série'}};
-var AIDE={fe:'20 s para tomar posição (2 sinais) e depois 1 sinal: tiro. Amarelo 30 s antes do fim. No fim, 3 sinais: aos alvos (art. 321).',fs:'Em sala: 2 minutos por série de 3 virotes (art. 321.2).',f4:'Em sala, série de 4 virotes: 3 minutos (art. 321.2).',ee:'Ensaios: 2 séries de 3 virotes, 5 minutos por série no início de cada distância (art. 323).',es:'Ensaios em sala: 2 séries de 3 virotes, 3 minutos por série (art. 323).',mp:'Match Play: séries de duelo de 3 virotes em 3 minutos (escolhe «Field em sala» para 2 minutos).',m10:'Match 10 m: 1 h 30; anúncio dos últimos 10 e 5 minutos (regra 208.1.3).',m30:'Match 30 m: 1 h 30 por posição, pausa de 30 minutos entre de pé e de joelhos.',lib:'Duração e número de séries à escolha.'};
+var P={fe:{prep:20,t:180,w:30,lab:'Série'},fs:{prep:20,t:120,w:30,lab:'Série'},f4:{prep:20,t:180,w:30,lab:'Série'},ee:{prep:20,t:300,w:30,lab:'Série de ensaio'},es:{prep:20,t:180,w:30,lab:'Série de ensaio'},mp:{prep:20,t:180,w:30,lab:'Série de duelo'},m10:{prep:0,t:5400,w:600,w2:300,lab:'Prova'},m30:{prep:0,t:5400,w:600,w2:300,lab:'Posição'},mx:{prep:0,t:3600,w:600,w2:300,lab:'Prova'},lib:{prep:20,t:180,w:30,lab:'Série'},i3:{prep:20,t:180,w:30,lab:'Série'},i3e:{prep:20,t:240,w:30,lab:'Série de ensaio'}};
+var AIDE={fe:'IR 900: 10 séries de prova de 3 virotes por distância, 3 minutos por série. 2 apitos, luz vermelha: 20 s de preparação; 1 apito, luz verde: tiro; luz amarela: faltam 30 s; 2 apitos, luz vermelha: fim do tiro; 3 apitos, luzes apagadas: resultado, vai-se aos alvos (art. 321). Descanso: pelo menos 45 min depois dos 65 m e 30 min depois dos 50 m.',fs:'IR 600 (18 m em sala): 20 séries de prova de 3 virotes, 2 minutos por série (art. 321.2).',mx:'Equipa mista (1 homem + 1 mulher): 30 tiros de pé em 60 minutos.',i3:'IR 300 (10 m em sala, escola de tiro): 10 séries de prova de 3 virotes, 3 minutos por série.',i3e:'IR 300: ensaios, 2 séries de 3 virotes, 4 minutos por série.',f4:'Em sala, série de 4 virotes: 3 minutos (art. 321.2).',ee:'IR 900: ensaios, 2 séries de 3 virotes, 5 minutos por série no início de cada distância (art. 323).',es:'IR 600: ensaios, 2 séries de 3 virotes, 3 minutos por série (art. 323).',mp:'Match Play: séries de duelo de 3 virotes em 3 minutos (escolha «Field em sala» para 2 minutos).',m10:'Match 10 m: 40 tiros em 1 h 30, ensaios ilimitados no início; anunciam-se os últimos 10 e 5 minutos (regra 208.1.3).',m30:'Match 30 m: 30 tiros em 1 h 30 por posição, ensaios ilimitados no início, pausa de 30 minutos entre de pé e de joelhos.',lib:'Duração e número de séries à escolha.'};
+var CAR={
+fe:{ep:'IR 900 – field ao ar livre',dist:'65 m, 50 m e 35 m',vol:'3 virotes',nb:'10 séries por distância (30 no total)',ess:'2 séries de 3 virotes, 5 min por série, no início de cada distância',plus:'Descanso: pelo menos 45 min depois dos 65 m, 30 min depois dos 50 m',ref:'Art. 321 e 323'},
+fs:{ep:'IR 600 – field em sala',dist:'18 m',vol:'3 virotes',nb:'20 séries (60 virotes)',ess:'2 séries de 3 virotes, 3 min por série',ref:'Art. 321.2 e 323'},
+i3:{ep:'IR 300 – escola de tiro',dist:'10 m em sala',vol:'3 virotes',nb:'10 séries (30 virotes)',ess:'2 séries de 3 virotes, 4 min por série'},
+f4:{ep:'Field em sala – série de 4 virotes',dist:'18 m',vol:'4 virotes',nb:'conforme a prova',ref:'Art. 321.2'},
+ee:{ep:'IR 900 – séries de ensaio',dist:'no início de cada distância',vol:'3 virotes',nb:'2 séries',ref:'Art. 323'},
+es:{ep:'IR 600 – séries de ensaio',dist:'18 m',vol:'3 virotes',nb:'2 séries',ref:'Art. 323'},
+i3e:{ep:'IR 300 – séries de ensaio',dist:'10 m',vol:'3 virotes',nb:'2 séries'},
+mp:{ep:'Match Play – duelos',dist:'35 m ou 18 m',vol:'3 virotes por série de duelo',nb:'até à decisão do duelo',plus:'2 min por série em sala (escolha IR 600 para 2 min)'},
+m10:{ep:'Besta match 10 m',dist:'10 m',vol:'1 tiro por alvo',nb:'40 tiros de pé',ess:'ilimitados no início do match',ref:'Regra 208.1.3'},
+m30:{ep:'Besta match 30 m',dist:'30 m',vol:'1 tiro por alvo',nb:'30 tiros por posição (de pé e depois de joelhos)',ess:'ilimitados no início de cada posição',plus:'Pausa de 30 min entre de pé e de joelhos'},
+mx:{ep:'Equipa mista (1 homem + 1 mulher)',dist:'10 m',vol:'1 tiro por alvo',nb:'30 tiros de pé'},
+lib:{ep:'Definição livre',dist:'à escolha',vol:'à escolha',nb:'à escolha'}};
+function hms(x){x=Math.round(x);var h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return h?h+' h'+(m?' '+(m<10?'0':'')+m:''):m?m+' min'+(s?' '+s+' s':''):s+' s';}
+function caract(){var k=mode.value,c=CAR[k]||{},p=P[k]||{},t=k==='lib'?Math.max(1,+libIn.value||3)*60:p.t;
+var R=[['Prova',c.ep],['Distância',c.dist],['Série',c.vol],['Número',c.nb],[p.t>=3600?'Duração do match':'Duração por série',hms(t)],['Tomada de posição',p.prep?p.prep+' s (2 sinais, luz vermelha)':'nenhuma: o tempo conta desde o sinal'],
+['Avisos',p.w2?'faltam '+hms(p.w)+', depois '+hms(p.w2):'luz amarela: faltam '+p.w+' s'],['Ensaios',c.ess],['Fim',p.t>=3600?'«Stop»: fim do match':'2 sinais: fim do tiro; 3 sinais: aos alvos'],['Nota',c.plus],['Referência',c.ref]];
+$('mt-car').innerHTML='<h3>Características: '+String(c.ep||'').replace(/[&<>]/g,'')+'</h3><table tabindex="0"><tbody>'+R.filter(function(r){return r[1];}).map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+String(r[1]).replace(/[&<>]/g,'')+'</td></tr>';}).join('')+'</tbody></table>';}
 var $=function(i){return document.getElementById(i);},mode=$('mt-mode'),nIn=$('mt-n'),libIn=$('mt-libre'),disp=$('mt-disp'),tm=$('mt-time'),ph=$('mt-phase'),inf=$('mt-info');
-var st={phase:'idle',left:0,v:1,timer:null,paused:false,warned:{}},ac=null,lock=null;
+var st={phase:'idle',left:0,v:1,timer:null,paused:false,warned:{},resT:0},ac=null,lock=null;
+var SS='speechSynthesis' in window,voices=[],vsel=$('mt-vsel'),PREF='mts-iau-minuterie-voix';
+function store(){try{localStorage.setItem(PREF,JSON.stringify({v:vsel.value,r:$('mt-rate').value,o:$('mt-vol').value,a:$('mt-voix').checked,d:$('mt-decompte').checked}));}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(PREF)||'null');}catch(e){return null;}}
+function listVoices(){if(!SS)return;try{voices=speechSynthesis.getVoices().filter(function(x){return /^pt/i.test(x.lang);});}catch(e){voices=[];}var cur=vsel.value||((load()||{}).v||'');vsel.innerHTML='<option value="">Voz portuguesa predefinida</option>'+voices.map(function(x){return '<option value="'+x.name.replace(/"/g,'&quot;')+'">'+x.name+' ('+x.lang+')</option>';}).join('');if(cur&&voices.some(function(x){return x.name===cur;}))vsel.value=cur;}
+if(SS){listVoices();speechSynthesis.onvoiceschanged=listVoices;}else{$('mt-vnote').hidden=false;['mt-voix','mt-decompte','mt-vsel','mt-rate','mt-vol','mt-test'].forEach(function(id){$(id).disabled=true;});}
+(function(){var p=load();if(!p)return;$('mt-rate').value=p.r||1;$('mt-vol').value=p.o||1;$('mt-voix').checked=p.a!==false;$('mt-decompte').checked=p.d!==false;})();
+function lbl(){$('mt-rate-v').textContent=(+$('mt-rate').value).toFixed(2).replace(/0$/,'');$('mt-vol-v').textContent=Math.round($('mt-vol').value*100)+' %';}lbl();
+['mt-rate','mt-vol'].forEach(function(id){$(id).addEventListener('input',function(){lbl();store();});});['mt-vsel','mt-voix','mt-decompte'].forEach(function(id){$(id).addEventListener('change',store);});
+function speak(x,force){if(!x||!SS||(!force&&!$('mt-voix').checked))return;try{var u=new SpeechSynthesisUtterance(x);u.lang='pt-PT';var v=voices.filter(function(y){return y.name===vsel.value;})[0]||voices[0];if(v)u.voice=v;u.rate=+$('mt-rate').value||1;u.volume=+$('mt-vol').value||1;speechSynthesis.speak(u);}catch(e){}}
+function hush(){try{if(SS)speechSynthesis.cancel();}catch(e){}}
+function unlock(){if(!SS||unlock.done)return;unlock.done=1;try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}}
+function dur(s){return s>=5400?'uma hora e meia':s>=3600?'uma hora':s>=120?Math.round(s/60)+' minutos':s>=60?'um minuto':s+' segundos';}
+$('mt-test').onclick=function(){unlock();hush();speak('Olá, esta é a voz de Mon Tir Sportif, que me guia no meu treino. Mon Tir Sportif agradece a sua confiança.',true);};
 function cfg(){var c=Object.assign({},P[mode.value]);if(mode.value==='lib')c.t=Math.max(1,+libIn.value||3)*60;return c;}
 function fmt(s){s=Math.max(0,Math.ceil(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x;}
 function beep(n,len){if(!$('mt-son').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var t=ac.currentTime;for(var i=0;i<n;i++){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=1500;o.connect(g);g.connect(ac.destination);var s=t+i*((len||.6)+.35);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.5,s+.02);g.gain.setValueAtTime(.5,s+(len||.6));g.gain.exponentialRampToValueAtTime(.0001,s+(len||.6)+.05);o.start(s);o.stop(s+(len||.6)+.08);}}catch(e){}}
 function show(){var c=cfg();tm.textContent=fmt(st.phase==='idle'?(c.prep&&false?c.prep:c.t):st.left);
 disp.className='mt-disp '+(st.phase==='prep'?'':st.phase==='tir'?(st.left<=c.w?'warn':'go'):st.phase==='fin'?'':'idle');
-ph.textContent=st.phase==='prep'?'Em posição! Não atirar':st.phase==='tir'?(st.left<=c.w?'Faltam '+(c.w>=60?Math.round(c.w/60)+' min':c.w+' s'):'Atirem'):st.phase==='fin'?'Cessar fogo: aos alvos':(st.paused?'Em pausa':'Pronto');
+var f=st.phase==='prep'||st.phase==='fin'?'r':st.phase==='tir'?(st.left<=c.w?'j':'v'):'';['r','j','v'].forEach(function(k){disp.querySelector('.mt-feux .'+k).classList.toggle('on',f===k);});$('mt-feu').textContent=f==='r'?'Luz vermelha':f==='j'?'Luz amarela':f==='v'?'Luz verde':'Luzes apagadas';
+ph.textContent=st.phase==='prep'?'Preparação: em posição, não se atira':st.phase==='tir'?(st.left<=c.w?'Faltam '+(c.w>=60?Math.round(c.w/60)+' min':c.w+' s'):'Atirem'):st.phase==='fin'?'Fim do tiro':st.phase==='res'?'Resultado: aos alvos':(st.paused?'Pausa':'Pronto');
 inf.textContent=c.lab+' '+st.v+(+nIn.value>1&&mode.value.charAt(0)!=='m'||mode.value==='mp'?' / '+nIn.value:'');}
 function tick(){if(st.paused)return;st.left-=.25;var c=cfg();
-if(st.phase==='prep'&&st.left<=0){st.phase='tir';st.left=c.t;beep(1);}
-else if(st.phase==='tir'){if(c.w2&&!st.warned.a&&st.left<=c.w){st.warned.a=1;beep(1,.3);}if(c.w2&&!st.warned.b&&st.left<=c.w2){st.warned.b=1;beep(2,.3);}if(!c.w2&&!st.warned.a&&st.left<=c.w){st.warned.a=1;}
-if(st.left<=0){st.phase='fin';st.left=0;beep(3);stop();$('mt-go').textContent=st.v<+nIn.value?'Série seguinte':'Recomeçar';}}
+if(st.phase==='prep'&&st.left<=0){st.phase='tir';st.left=c.t;beep(1);speak('Atirem. '+dur(c.t)+'.');}
+else if(st.phase==='tir'){if(c.w2&&!st.warned.a&&st.left<=c.w){st.warned.a=1;beep(1,.3);speak('Faltam '+dur(c.w));}if(c.w2&&!st.warned.b&&st.left<=c.w2){st.warned.b=1;beep(2,.3);speak('Faltam '+dur(c.w2));}if(!c.w2&&!st.warned.a&&st.left<=c.w){st.warned.a=1;speak('Faltam 30 segundos');}
+if($('mt-decompte').checked){if(!c.w2&&c.t>=120&&!st.warned.m&&st.left<=60&&st.left>59){st.warned.m=1;speak('Um minuto');}if(!st.warned.d&&st.left<=10&&st.left>9){st.warned.d=1;speak('10 segundos');}[5,4,3,2,1].forEach(function(s){if(!st.warned['s'+s]&&st.left<=s&&st.left>s-1){st.warned['s'+s]=1;speak(String(s));}});}
+if(st.left<=0){st.left=0;stop();if(c.prep){st.phase='fin';beep(2);speak('Fim do tiro.');clearTimeout(st.resT);st.resT=setTimeout(function(){st.phase='res';beep(3);speak('Resultado. Aos alvos.');show();},6000);}else{st.phase='res';beep(3);speak('Cessar o tiro. Aos alvos.');}$('mt-go').textContent=st.v<+nIn.value?'Série seguinte':'Recomeçar';}}
 show();}
 function stop(){clearInterval(st.timer);st.timer=null;$('mt-pause').disabled=true;if(lock){try{lock.release();}catch(e){}lock=null;}}
-function start(){var c=cfg();if(st.phase==='fin'){if(st.v>=+nIn.value){st.v=1;}else st.v++;}
-st.warned={};st.paused=false;if(c.prep){st.phase='prep';st.left=c.prep;beep(2);}else{st.phase='tir';st.left=c.t;beep(1);}
+function start(){var c=cfg();clearTimeout(st.resT);if(st.phase==='fin'||st.phase==='res'){if(st.v>=+nIn.value){st.v=1;}else st.v++;}
+unlock();hush();st.warned={};st.paused=false;var lab=c.lab+' '+st.v;if(c.prep){st.phase='prep';st.left=c.prep;beep(2);speak(lab+'. Em posição, não se atira.');}else{st.phase='tir';st.left=c.t;beep(1);speak(lab+'. Atirem. '+dur(c.t)+'.');}
 clearInterval(st.timer);st.timer=setInterval(tick,250);$('mt-pause').disabled=false;$('mt-pause').textContent='Pausa';$('mt-go').textContent='Recomeçar a série';
 try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){lock=l;}).catch(function(){});}catch(e){}show();}
-function reset(){stop();st.phase='idle';st.v=1;st.paused=false;$('mt-go').textContent='Iniciar';show();}
+function reset(){stop();hush();clearTimeout(st.resT);st.phase='idle';st.v=1;st.paused=false;$('mt-go').textContent='Iniciar';show();}
 $('mt-go').onclick=start;$('mt-reset').onclick=reset;
-$('mt-next').onclick=function(){stop();if(st.v<+nIn.value)st.v++;st.phase='idle';$('mt-go').textContent='Iniciar';show();};
-$('mt-pause').onclick=function(){st.paused=!st.paused;this.textContent=st.paused?'Retomar':'Pausa';show();};
+$('mt-next').onclick=function(){stop();clearTimeout(st.resT);if(st.v<+nIn.value)st.v++;st.phase='idle';$('mt-go').textContent='Iniciar';show();};
+$('mt-pause').onclick=function(){st.paused=!st.paused;speak(st.paused?'Pausa':'Retoma');this.textContent=st.paused?'Retomar':'Pausa';show();};
 $('mt-fs').onclick=function(){try{if(document.fullscreenElement)document.exitFullscreen();else disp.requestFullscreen();}catch(e){}};
-mode.onchange=function(){libIn.disabled=mode.value!=='lib';$('mt-l1').hidden=mode.value!=='lib';nIn.value=mode.value==='m10'?1:mode.value==='m30'?2:mode.value==='ee'||mode.value==='es'?2:mode.value==='mp'?5:mode.value==='fs'?20:10;$('mt-aide').textContent=AIDE[mode.value];reset();};
-libIn.oninput=show;nIn.oninput=show;$('mt-aide').textContent=AIDE.fe;show();
+mode.onchange=function(){libIn.disabled=mode.value!=='lib';$('mt-l1').hidden=mode.value!=='lib';nIn.value=mode.value==='m10'||mode.value==='mx'?1:mode.value==='m30'?2:mode.value==='ee'||mode.value==='es'||mode.value==='i3e'?2:mode.value==='mp'?5:mode.value==='fs'?20:10;$('mt-aide').textContent=AIDE[mode.value];caract();reset();};
+libIn.oninput=function(){show();caract();};nIn.oninput=show;$('mt-aide').textContent=AIDE.fe;caract();show();
+try{var q=new URLSearchParams(location.search).get('prog');if(q&&P[q]){mode.value=q;mode.onchange();}}catch(e){}
 })();</script>
 </body>
 </html>

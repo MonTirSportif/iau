@@ -15,6 +15,15 @@
   function now() { return new Date().toISOString(); }
   function nid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* phrases d'état : nom par défaut, gardé ici, dans le compte, compte plein, indisponible, se connecter, pourquoi */
+  var TX = {
+    fr: ['données', 'Vos {n} sont gardées sur cet appareil.', '{N} enregistrées sur cet appareil et dans votre compte MonTirSportif', 'Trop de {n} pour le compte : exportez puis supprimez les plus anciennes pour reprendre l’enregistrement dans le compte.', 'L’enregistrement dans votre compte MonTirSportif n’est pas disponible pour le moment.', 'Connectez-vous à votre compte MonTirSportif', 'pour les retrouver sur tous vos appareils.'],
+    en: ['data', 'Your {n} are kept on this device.', '{N} saved on this device and in your MonTirSportif account', 'Too many {n} for the account: export then delete the oldest ones to resume saving in the account.', 'Saving in your MonTirSportif account is not available at the moment.', 'Sign in to your MonTirSportif account', 'to find them on all your devices.'],
+    de: ['Daten', 'Ihre {n} werden auf diesem Gerät gespeichert.', '{N} auf diesem Gerät und in Ihrem MonTirSportif-Konto gespeichert', 'Zu viele {n} für das Konto: Exportieren und löschen Sie die ältesten, damit wieder im Konto gespeichert wird.', 'Das Speichern in Ihrem MonTirSportif-Konto ist zurzeit nicht möglich.', 'Melden Sie sich in Ihrem MonTirSportif-Konto an', ', um sie auf allen Ihren Geräten zu finden.'],
+    es: ['fichas', 'Sus {n} se guardan en este dispositivo.', '{N} guardadas en este dispositivo y en su cuenta MonTirSportif', 'Demasiadas {n} para la cuenta: exporte y elimine las más antiguas para seguir guardando en la cuenta.', 'Por el momento no se puede guardar en su cuenta MonTirSportif.', 'Inicie sesión en su cuenta MonTirSportif', 'para encontrarlas en todos sus dispositivos.'],
+    it: ['schede', 'Le Sue {n} sono conservate su questo dispositivo.', '{N} salvate su questo dispositivo e nel Suo account MonTirSportif', 'Troppe {n} per l’account: esporti ed elimini le più vecchie per riprendere il salvataggio nell’account.', 'Il salvataggio nel Suo account MonTirSportif non è disponibile al momento.', 'Acceda al Suo account MonTirSportif', 'per ritrovarle su tutti i Suoi dispositivi.'],
+    pt: ['fichas', 'As suas {n} ficam guardadas neste dispositivo.', '{N} guardadas neste dispositivo e na sua conta MonTirSportif', 'Demasiadas {n} para a conta: exporte e elimine as mais antigas para voltar a guardar na conta.', 'De momento não é possível guardar na sua conta MonTirSportif.', 'Inicie sessão na sua conta MonTirSportif', 'para as encontrar em todos os seus dispositivos.']
+  };
   var ponts = {};
   window.MTS_COMPTE = function (o) {
     var LK = o.local, MK = o.local + '-maj', R = get(LK, []), sync = { etat: '', email: '' }, pont = null, pret = false, n = 0, t = 0;
@@ -34,11 +43,13 @@
     }
     function statut() {
       var el = o.statut; if (!el) return;
-      var nom = o.nom || 'données', h = 'Vos ' + nom + ' sont gardées sur cet appareil.';
-      if (sync.etat === 'ok') h = '☁ ' + nom.charAt(0).toUpperCase() + nom.slice(1) + ' enregistrées sur cet appareil et dans votre compte MonTirSportif' + (sync.email ? ' (' + esc(sync.email) + ')' : '') + '.';
-      else if (sync.etat === 'plein') h = 'Trop de ' + nom + ' pour le compte : exportez puis supprimez les plus anciennes pour reprendre l’enregistrement dans le compte.';
-      else if (sync.etat === 'off' || sync.etat === 'err') h = 'Vos ' + nom + ' sont gardées sur cet appareil. L’enregistrement dans votre compte MonTirSportif n’est pas disponible pour le moment.';
-      else if (sync.etat === 'local') h = 'Vos ' + nom + ' sont gardées sur cet appareil. <a href="' + GUIDE + '/mon-espace.html#me-compte" target="_blank" rel="noopener">Connectez-vous à votre compte MonTirSportif ↗</a> pour les retrouver sur tous vos appareils.';
+      var L = (document.documentElement.lang || 'fr').slice(0, 2), M = TX[L] || TX.fr, nom = o.nom || M[0], Nom = nom.charAt(0).toUpperCase() + nom.slice(1);
+      function x(s) { return s.replace('{n}', nom).replace('{N}', Nom); }
+      var h = x(M[1]);
+      if (sync.etat === 'ok') h = '☁ ' + x(M[2]) + (sync.email ? ' (' + esc(sync.email) + ')' : '') + '.';
+      else if (sync.etat === 'plein') h = x(M[3]);
+      else if (sync.etat === 'off' || sync.etat === 'err') h = h + ' ' + M[4];
+      else if (sync.etat === 'local') h = h + ' <a href="' + GUIDE + (TX[L] && L !== 'fr' ? '/' + L : '') + '/mon-espace.html#me-compte" target="_blank" rel="noopener">' + M[5] + ' ↗</a>' + (M[6].charAt(0) === ',' ? '' : ' ') + M[6];
       if (el.innerHTML !== h) el.innerHTML = h;
     }
     function fusion(D) {

@@ -87,6 +87,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     'lacher.html': ['The release', 'technique.html'],
     'outils.html': ['My tools', 'index.html'],
     'outils/minuterie.html': ['The end timer', 'outils.html'],
+    'outils/commandements.html': ['The final commands', 'outils.html'],
     'outils/feuille-de-marque.html': ['The score sheet', 'outils.html'],
     'outils/carnet.html': ['The training logbook', 'outils.html'],
     'outils/plan-de-saison.html': ['My season plan', 'outils.html'],

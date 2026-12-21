@@ -507,3 +507,10 @@ header .bar>.logo{min-height:38px}
 
 /* un élément masqué le reste, même dans un formulaire en grille */
 [hidden]{display:none!important}
+
+/* encadré « Attention » de la charte */
+.enc-att{border-left:6px solid #8C5300;background:var(--bg2,#F4F5F7);border-radius:8px;padding:.7rem 1rem;margin:1rem 0;max-width:760px}
+.enc-t{font-weight:700;color:#8C5300;display:flex;align-items:center;gap:.4rem;margin:0 0 .3rem}.enc-att p:last-child{margin-bottom:0}
+.enc-t .ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme:dark){.enc-att{border-left-color:#E0A040;background:#1A1E24}.enc-t{color:#E0A040}}
+@media print{.enc-att{background:#fff}.enc-t{color:#8C5300}}
