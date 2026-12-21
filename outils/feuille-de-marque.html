@@ -62,6 +62,13 @@
 .fm-tot{display:flex;flex-wrap:wrap;gap:1rem;font-size:1.05rem;margin:.6rem 0}.fm-tot b{font-size:1.4rem}
 .list-item{border-top:1px solid var(--line);padding:.6rem 0;display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start}
 .list-item small{color:var(--mut)}
+.fm-cur{margin:0 0 .5rem;font-size:.95rem}.fm-sync{font-size:.92rem;padding:.5rem .8rem;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.fm-filtres{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}.fm-filtres button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.fm-it{display:flex;justify-content:space-between;gap:.8rem;align-items:center;border-top:1px solid var(--line);padding:.6rem 0;flex-wrap:wrap}.fm-it.on{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.fm-it small{color:var(--mut)}.fm-act{display:flex;gap:.3rem;flex-wrap:wrap}.fm-act button{padding:.3rem .7rem!important;font-size:.85rem!important}.fm-act .fm-del{color:#b3261e}
+.fm-badge{display:inline-block;font-size:.75rem;font-weight:700;padding:.1rem .5rem;border-radius:99px;color:#fff}.fm-badge.m{background:#b3261e}.fm-badge.e{background:#2c6fb7}
+.fm-bil{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.fm-bil th,.fm-bil td{border:1px solid var(--line);padding:.35rem;text-align:center}
+@media print{#fm-mes{display:none}}
 @media print{.tool .btns,.fm-keys,.no-print{display:none!important}.tool{border:0;padding:0}}
 </style>
 <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
@@ -70,8 +77,10 @@
 <a class="skip-link" href="#feuille-de-marque">Aller au contenu</a>
 <header><div class="bar"><a class="logo" href="../index.html" aria-label="MonTirSportif Arbalète — accueil"><img src="../img/logo.webp" alt="MonTirSportif" width="700" height="449"></a>
 <nav id="nav"><a href="../index.html" style="--navc:#e5473d">Accueil</a><a href="../disciplines.html" style="--navc:#2c6fb7">Les épreuves</a><a href="../debuter.html" style="--navc:#c2410c">Débuter</a><a href="../technique.html" style="--navc:#c2410c">Technique</a><a href="../outils.html" class="on" style="--navc:#12938a">Mes outils</a><a href="../materiel.html" style="--navc:#12938a">Le matériel</a><a href="../securite.html" style="--navc:#5a6676">Sécurité</a><a href="../reglements.html" style="--navc:#7656d6">Règlements</a><a href="../questions-frequentes.html" style="--navc:#44546a">Questions fréquentes</a></nav><button type="button" class="srch-btn" id="srch-btn" aria-label="Rechercher dans le site" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Rechercher</span></button></div></header>
-<main class="view" id="feuille-de-marque" style="--acc:#12938a"><div class="theme-head"><img class="th-illus" src="../img/illus/crossbow-12938a.svg" alt="" width="400" height="300"><a class="back" href="../index.html">← Retour</a><button type="button" class="print-btn" onclick="window.print()" title="Imprimer cette page ou l’enregistrer en PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button><div class="kicker"><a href="../outils.html" style="color:inherit;text-decoration:none">Mes outils</a></div><h1>Feuille de marque pour l’arbalète field</h1><p class="lead">Comptez vos points volée par volée, sur téléphone ou sur papier.</p><nav class="somm" aria-label="Sommaire"><p class="somm-t">Sommaire</p><ul><li><a href="#fm-outil">La feuille de marque field</a><span> — Outil</span></li><li><a href="#fm-regles">Comment compter</a><span> — Rappel</span></li></ul></nav></div><section id="fm-outil" class="first"><div class="kicker">Outil</div><h2>La feuille de marque field</h2><p>Notez vos flèches volée par volée, à l’entraînement ou en compétition amicale : les totaux par volée, par distance, le nombre de 10 et de mouches se calculent tout seuls.</p><div class="tool">
+<main class="view" id="feuille-de-marque" style="--acc:#12938a"><div class="theme-head"><img class="th-illus" src="../img/illus/crossbow-12938a.svg" alt="" width="400" height="300"><a class="back" href="../index.html">← Retour</a><button type="button" class="print-btn" onclick="window.print()" title="Imprimer cette page ou l’enregistrer en PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button><div class="kicker"><a href="../outils.html" style="color:inherit;text-decoration:none">Mes outils</a></div><h1>Feuille de marque pour l’arbalète field</h1><p class="lead">Comptez vos points volée par volée, sur téléphone ou sur papier, et retrouvez tous vos matchs et entraînements dans votre compte MonTirSportif.</p><nav class="somm" aria-label="Sommaire"><p class="somm-t">Sommaire</p><ul><li><a href="#fm-outil">La feuille de marque field</a><span> — Outil</span></li><li><a href="#fm-mes">Mes matchs et entraînements</a><span> — Mon compte</span></li><li><a href="#fm-regles">Comment compter</a><span> — Rappel</span></li></ul></nav></div><section id="fm-outil" class="first"><div class="kicker">Outil</div><h2>La feuille de marque field</h2><p>Notez vos flèches volée par volée, à l’entraînement ou en compétition amicale : les totaux par volée, par distance, le nombre de 10 et de mouches se calculent tout seuls.</p><div class="tool">
+<p class="fm-cur">Feuille en cours : <b id="fm-cur-t"></b></p>
 <div class="row">
+<label>Type<select id="fm-type"><option value="entrainement">Entraînement</option><option value="match">Match</option></select></label>
 <label>Programme<select id="fm-prog">
 <option value="ir600">Field 18 m – IR 600 (20 volées de 3)</option>
 <option value="ir900">Field IR 900 – 65, 50 et 35 m (3 × 10 volées de 3)</option>
@@ -83,12 +92,16 @@
 <label id="fm-l2" hidden>Flèches par volée<input type="number" id="fm-na" min="1" max="6" value="3" disabled></label>
 </div>
 <div class="row"><label>Tireur<input id="fm-nom" autocomplete="name"></label><label>Date<input type="date" id="fm-date"></label><label>Lieu / compétition<input id="fm-lieu"></label></div>
+<label>Notes (réglages, conditions, sensations)<textarea id="fm-note" rows="2"></textarea></label>
 <div class="fm-tot" aria-live="polite"><span>Total : <b id="fm-total">0</b></span><span>Mouches : <b id="fm-x">0</b></span><span>10 : <b id="fm-10">0</b></span><span>Flèches : <b id="fm-nb">0</b></span></div>
 <div style="overflow-x:auto"><table class="fm-table" id="fm-t"></table></div>
 <div class="fm-keys no-print" id="fm-keys"></div>
-<div class="btns"><button id="fm-effacer">Effacer la flèche</button><button id="fm-print">Imprimer</button><button id="fm-csv">Exporter (tableur)</button><button id="fm-raz">Nouvelle feuille</button></div>
-<p class="note">Touchez une case, puis la valeur. X = mouche (comptée 10). M = manqué. La feuille est gardée sur cet appareil.</p>
-</div></section><section id="fm-regles"><div class="kicker">Rappel</div><h2>Comment compter</h2><ul class="check"><li>On note les flèches de la plus haute à la plus basse valeur (art. 313.2).</li><li>Flèche sur le cordon : valeur la plus haute (art. 325.6.2) ; flèche entièrement dans le 10 : mouche.</li><li>À 35 m, sur les blasons réduits de 40 cm, la zone la plus basse est le 6 : une flèche en dehors compte zéro (art. 317.1.1).</li><li>Sur cible à 3 blasons, deux flèches dans le même blason : seule la meilleure compte, l’autre vaut zéro (art. 325.5.1).</li><li>Égalité : plus grand nombre d’impacts, puis de mouches, puis de 10 (art. 325.16).</li></ul></section><div class="nextnav"><a href="minuterie.html"><small>← Outil précédent</small><b>La minuterie de volée</b></a><a class="r" href="carnet.html"><small>Outil suivant →</small><b>Le carnet de séance</b></a></div><p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://iau.montirsportif.com/outils/feuille-de-marque.html</p></main>
+<div class="btns"><button id="fm-effacer">Effacer la flèche</button><button id="fm-print">Imprimer</button><button id="fm-csv">Exporter (tableur)</button><button id="fm-raz" class="pri">+ Nouvelle feuille</button></div>
+<p class="note">Touchez une case, puis la valeur. X = mouche (comptée 10). M = manqué. Chaque feuille est enregistrée au fur et à mesure dans « Mes matchs et entraînements ».</p>
+</div></section><section id="fm-mes"><div class="kicker">Mon compte</div><h2>Mes matchs et entraînements</h2><p>Toutes vos feuilles de marque, classées par date : rouvrez-en une pour la compléter, dupliquez-la pour une nouvelle séance, exportez-la pour un tableur.</p>
+<p class="fm-sync" id="fm-sync" aria-live="polite"></p>
+<div class="tool"><div class="fm-filtres"><button type="button" data-filtre="tout" class="on">Tout</button><button type="button" data-filtre="match">Matchs (<span id="fm-nm">0</span>)</button><button type="button" data-filtre="entrainement">Entraînements (<span id="fm-ne">0</span>)</button><button type="button" id="fm-exp-tout">Exporter tout (tableur)</button></div>
+<div id="fm-liste"></div><h3>Mon bilan</h3><div style="overflow-x:auto" id="fm-bilan"></div></div></section><section id="fm-regles"><div class="kicker">Rappel</div><h2>Comment compter</h2><ul class="check"><li>On note les flèches de la plus haute à la plus basse valeur (art. 313.2).</li><li>Flèche sur le cordon : valeur la plus haute (art. 325.6.2) ; flèche entièrement dans le 10 : mouche.</li><li>À 35 m, sur les blasons réduits de 40 cm, la zone la plus basse est le 6 : une flèche en dehors compte zéro (art. 317.1.1).</li><li>Sur cible à 3 blasons, deux flèches dans le même blason : seule la meilleure compte, l’autre vaut zéro (art. 325.5.1).</li><li>Égalité : plus grand nombre d’impacts, puis de mouches, puis de 10 (art. 325.16).</li></ul></section><div class="nextnav"><a href="minuterie.html"><small>← Outil précédent</small><b>La minuterie de volée</b></a><a class="r" href="carnet.html"><small>Outil suivant →</small><b>Le carnet de séance</b></a></div><p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://iau.montirsportif.com/outils/feuille-de-marque.html</p></main>
 <footer>
   <img class="footlogo" src="../img/logo.webp" alt="MonTirSportif" width="700" height="449">
   <p><b>MonTirSportif</b> — La passion du tir et du partage. Nous écrire : <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
@@ -107,33 +120,103 @@ try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.
 <script src="../js/listen.js?v=20261212iau"></script>
 <script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var t=document.getElementById(h);if(!t)return;if(t.tagName==="SECTION"){var m=t.querySelector(":scope>details.sec-more");if(m)m.open=true;}var d=t.closest("details");while(d){d.open=true;d=d.parentElement&&d.parentElement.closest("details");}if(t.tagName!=="SECTION")setTimeout(function(){t.scrollIntoView();},0);}window.addEventListener("hashchange",o);if(document.readyState!=="loading")o();else document.addEventListener("DOMContentLoaded",o);})();</script>
 <script>(function(){function S_get(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}function S_set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}function csvDl(name,rows){var t=rows.map(function(r){return r.map(function(c){c=String(c==null?"":c);return /[";\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(";");}).join("\n");var b=new Blob(["\ufeff"+t],{type:"text/csv;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
-var PR={ir600:{d:[['18 m',20]],a:3},ir900:{d:[['65 m',10],['50 m',10],['35 m',10]],a:3},f10:{d:[['10 m',10]],a:3},mpq:{d:[['35 m ou 18 m',10]],a:3}};
-var K='mts-iau-feuille',$=function(i){return document.getElementById(i);};
-var st=S_get(K,null)||{prog:'ir600',nv:10,na:3,v:{},nom:'',date:new Date().toISOString().slice(0,10),lieu:''};var sel=null;
-function prog(){if(st.prog==='lib')return{d:[['',Math.max(1,Math.min(60,+st.nv||10))]],a:Math.max(1,Math.min(6,+st.na||3))};return PR[st.prog];}
+var PR={ir600:{d:[['18 m',20]],a:3,n:'IR 600 – 18 m'},ir900:{d:[['65 m',10],['50 m',10],['35 m',10]],a:3,n:'IR 900'},f10:{d:[['10 m',10]],a:3,n:'Field 10 m'},mpq:{d:[['35 m ou 18 m',10]],a:3,n:'Match Play – qualif.'}};
+var $=function(i){return document.getElementById(i);};
+/* ---------- Mes feuilles : matchs et entraînements ----------
+   Toutes les feuilles sont gardées dans ce navigateur (localStorage « mts-iau-feuilles »).
+   Un cadre invisible du guide (donnees-pont.html) les enregistre aussi dans le compte MonTirSportif
+   (table donnees_membre, clé « iau:feuilles ») quand on y est connecté (Mon espace du guide).
+   Fusion feuille par feuille : la version la plus récente de chaque feuille gagne ; une feuille supprimée
+   garde une trace (del) pour que la suppression passe sur les autres appareils. */
+var LK='mts-iau-feuilles',CK='mts-iau-feuille-cur',MK='mts-iau-feuilles-maj',OLD='mts-iau-feuille',CLE='iau:feuilles',GUIDE='https://guide.montirsportif.com';
+function now(){return new Date().toISOString();}
+function nid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function neuve(base){return{id:nid(),type:base&&base.type||'entrainement',prog:base&&base.prog||'ir600',nv:base&&base.nv||10,na:base&&base.na||3,v:{},nom:base&&base.nom||'',date:today(),lieu:'',note:'',cree:now(),maj:now()};}
+var L=S_get(LK,null);
+if(!Array.isArray(L)){L=[];var o=S_get(OLD,null);if(o&&o.v&&Object.keys(o.v).length){o.id=nid();o.type='entrainement';o.cree=o.maj=now();L.push(o);}}
+var cur=S_get(CK,'');function vivantes(){return L.filter(function(f){return !f.del;});}
+function vide(f){return !f.del&&!Object.keys(f.v||{}).length&&!f.lieu&&!f.note;}
+var st=L.filter(function(f){return f.id===cur&&!f.del;})[0];
+if(!st){st=vivantes().sort(function(a,b){return(b.maj||'')>(a.maj||'')?1:-1;})[0]||neuve();if(L.indexOf(st)<0)L.push(st);}
+var sel=null;
+function prog(f){f=f||st;if(f.prog==='lib')return{d:[['',Math.max(1,Math.min(60,+f.nv||10))]],a:Math.max(1,Math.min(6,+f.na||3)),n:'Libre'};return PR[f.prog]||PR.ir600;}
 function val(x){return x==='X'?10:x==='M'||x==null||x===''?0:+x;}
-function save(){S_set(K,st);}
-function render(){var p=prog(),h='<tr><th>Volée</th>';for(var i=0;i<p.a;i++)h+='<th>'+(i+1)+'</th>';h+='<th>Volée</th><th>Cumul</th></tr>';var cum=0,n=0,tot=0,x=0,dix=0,nb=0;
+function bilan(f){var t=0,x=0,d=0,n=0;Object.keys(f.v||{}).forEach(function(k){var q=f.v[k];if(q==null||q==='')return;n++;t+=val(q);if(q==='X')x++;if(q==='X'||q==='10')d++;});return{t:t,x:x,d:d,n:n};}
+function saveLoc(){S_set(LK,L);S_set(CK,st.id);}
+function touche(){st.maj=now();saveLoc();marquer();liste();}
+/* ---------- feuille en cours ---------- */
+function render(){var p=prog(),h='<tr><th>Volée</th>';for(var i=0;i<p.a;i++)h+='<th>'+(i+1)+'</th>';h+='<th>Volée</th><th>Cumul</th></tr>';var cum=0,n=0,x=0,dix=0,nb=0;
 p.d.forEach(function(dd,di){var dt=0;if(p.d.length>1||dd[0])h+='<tr class="dist"><td colspan="'+(p.a+3)+'">'+esc(dd[0])+'</td></tr>';
 for(var v=0;v<dd[1];v++){n++;var s=0,row='<tr><td>'+n+'</td>';for(var a=0;a<p.a;a++){var k=di+'-'+v+'-'+a,q=st.v[k];if(q!=null&&q!==''){s+=val(q);nb++;if(q==='X')x++;if(q==='X'||q==='10')dix++;}
 row+='<td class="a'+(sel===k?' sel':'')+'" data-k="'+k+'" tabindex="0" role="button" aria-label="Volée '+n+', flèche '+(a+1)+'">'+(q==null?'':esc(q))+'</td>';}
 cum+=s;dt+=s;row+='<td>'+s+'</td><td>'+cum+'</td></tr>';h+=row;}
 if(p.d.length>1)h+='<tr><td colspan="'+(p.a+1)+'" style="text-align:right">Total '+esc(dd[0])+'</td><td colspan="2"><b>'+dt+'</b></td></tr>';});
-$('fm-t').innerHTML=h;$('fm-total').textContent=cum;$('fm-x').textContent=x;$('fm-10').textContent=dix;$('fm-nb').textContent=nb;}
+$('fm-t').innerHTML=h;$('fm-total').textContent=cum;$('fm-x').textContent=x;$('fm-10').textContent=dix;$('fm-nb').textContent=nb;
+$('fm-cur-t').textContent=(st.type==='match'?'Match':'Entraînement')+(st.date?' du '+fdate(st.date):'')+(st.lieu?' · '+st.lieu:'');}
 function cells(){return Array.prototype.map.call(document.querySelectorAll('#fm-t td.a'),function(t){return t.getAttribute('data-k');});}
 function put(q){if(!sel){var c=cells();sel=c.filter(function(k){return st.v[k]==null||st.v[k]==='';})[0]||c[0];}if(!sel)return;if(q===null)delete st.v[sel];else st.v[sel]=q;
-var c=cells(),i=c.indexOf(sel);if(q!==null&&i>=0&&i<c.length-1)sel=c[i+1];save();render();}
+var c=cells(),i=c.indexOf(sel);if(q!==null&&i>=0&&i<c.length-1)sel=c[i+1];touche();render();}
 $('fm-t').addEventListener('click',function(e){var t=e.target.closest('td.a');if(!t)return;sel=t.getAttribute('data-k');render();});
 $('fm-t').addEventListener('keydown',function(e){var t=e.target.closest('td.a');if(!t)return;sel=t.getAttribute('data-k');var k=e.key.toUpperCase();if(k==='0')k='10';if(/^(X|M|10|[1-9])$/.test(k)){e.preventDefault();put(k);}else if(k==='BACKSPACE'||k==='DELETE'){e.preventDefault();put(null);}});
 var keys='X 10 9 8 7 6 5 4 3 2 1 M'.split(' ');$('fm-keys').innerHTML=keys.map(function(k){return'<button type="button" class="k'+k+'" data-v="'+k+'">'+k+'</button>';}).join('');
 $('fm-keys').addEventListener('click',function(e){var b=e.target.closest('button');if(b)put(b.getAttribute('data-v'));});
 $('fm-effacer').onclick=function(){put(null);};$('fm-print').onclick=function(){window.print();};
-$('fm-csv').onclick=function(){var p=prog(),rows=[['Tireur',st.nom],['Date',st.date],['Lieu',st.lieu],[]],h=['Distance','Volée'];for(var a=0;a<p.a;a++)h.push('F'+(a+1));h.push('Total volée');rows.push(h);var n=0;
-p.d.forEach(function(dd,di){for(var v=0;v<dd[1];v++){n++;var r=[dd[0],n],s=0;for(var a=0;a<p.a;a++){var q=st.v[di+'-'+v+'-'+a];r.push(q==null?'':q);s+=val(q);}r.push(s);rows.push(r);}});rows.push([]);rows.push(['Total',$('fm-total').textContent,'Mouches',$('fm-x').textContent,'10',$('fm-10').textContent]);csvDl('feuille-de-marque-'+(st.date||'')+'.csv',rows);};
-$('fm-raz').onclick=function(){if(Object.keys(st.v).length&&!confirmRaz())return;st.v={};sel=null;save();render();};
-function confirmRaz(){var b=$('fm-raz');if(b.dataset.c){delete b.dataset.c;b.textContent='Nouvelle feuille';return true;}b.dataset.c=1;b.textContent='Toucher encore pour effacer';setTimeout(function(){delete b.dataset.c;b.textContent='Nouvelle feuille';},3000);return false;}
-['nom','date','lieu','nv','na'].forEach(function(f){var el=$('fm-'+f);el.value=st[f]||'';el.addEventListener('input',function(){st[f]=el.value;save();if(f==='nv'||f==='na')render();});});
-var pg=$('fm-prog');pg.value=st.prog;function lib(){var l=st.prog!=='lib';$('fm-nv').disabled=$('fm-na').disabled=l;$('fm-l1').hidden=$('fm-l2').hidden=l;}lib();
-pg.onchange=function(){st.prog=pg.value;st.v={};sel=null;lib();save();render();};render();})();</script>
+function csvFeuille(f){var p=prog(f),rows=[['Type',f.type==='match'?'Match':'Entraînement'],['Tireur',f.nom],['Date',f.date],['Lieu',f.lieu],['Programme',p.n],['Notes',f.note||''],[]],h=['Distance','Volée'];for(var a=0;a<p.a;a++)h.push('F'+(a+1));h.push('Total volée');rows.push(h);var n=0;
+p.d.forEach(function(dd,di){for(var v=0;v<dd[1];v++){n++;var r=[dd[0],n],s=0;for(var a=0;a<p.a;a++){var q=f.v[di+'-'+v+'-'+a];r.push(q==null?'':q);s+=val(q);}r.push(s);rows.push(r);}});var b=bilan(f);rows.push([]);rows.push(['Total',b.t,'Mouches',b.x,'10',b.d]);return rows;}
+$('fm-csv').onclick=function(){csvDl('feuille-de-marque-'+(st.date||'')+'.csv',csvFeuille(st));};
+function charger(){['nom','date','lieu','nv','na','note'].forEach(function(f){var el=$('fm-'+f);if(el)el.value=st[f]||'';});$('fm-prog').value=st.prog;$('fm-type').value=st.type||'entrainement';lib();sel=null;render();}
+$('fm-raz').onclick=function(){st=neuve(st);L.push(st);touche();charger();$('fm-outil').scrollIntoView({behavior:'smooth'});};
+['nom','date','lieu','nv','na','note'].forEach(function(f){var el=$('fm-'+f);if(!el)return;el.addEventListener('input',function(){st[f]=el.value;touche();if(f==='nv'||f==='na'||f==='date'||f==='lieu')render();});});
+$('fm-type').onchange=function(){st.type=this.value;touche();render();};
+var pg=$('fm-prog');function lib(){var l=st.prog!=='lib';$('fm-nv').disabled=$('fm-na').disabled=l;$('fm-l1').hidden=$('fm-l2').hidden=l;}
+pg.onchange=function(){if(Object.keys(st.v).length&&!confirm('Changer de programme efface les flèches de cette feuille. Continuer ?')){pg.value=st.prog;return;}st.prog=pg.value;st.v={};sel=null;lib();touche();render();};
+/* ---------- Mes feuilles ---------- */
+var filtre='tout';
+function fdate(d){if(!d)return'';var p=d.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d;}
+function liste(){var V=vivantes().filter(function(f){return !vide(f)||f.id===st.id;}).slice().sort(function(a,b){return(b.date||'')===(a.date||'')?((b.cree||'')>(a.cree||'')?1:-1):((b.date||'')>(a.date||'')?1:-1);});
+var M=V.filter(function(f){return f.type==='match';}),E=V.filter(function(f){return f.type!=='match';});
+/* bilan par programme */
+var parP={};V.forEach(function(f){var b=bilan(f);if(!b.n)return;var k=f.prog==='lib'?'lib':f.prog;var o=parP[k]=parP[k]||{m:[],e:[]};(f.type==='match'?o.m:o.e).push(b.t);});
+var bh='';Object.keys(parP).forEach(function(k){var o=parP[k],nm=k==='lib'?'Libre':PR[k].n;function moy(a){return a.length?Math.round(a.reduce(function(s,x){return s+x;},0)/a.length):'–';}function max(a){return a.length?Math.max.apply(null,a):'–';}
+bh+='<tr><td>'+esc(nm)+'</td><td>'+o.m.length+'</td><td>'+max(o.m)+'</td><td>'+moy(o.m)+'</td><td>'+o.e.length+'</td><td>'+max(o.e)+'</td><td>'+moy(o.e)+'</td></tr>';});
+$('fm-bilan').innerHTML=bh?'<table class="fm-bil"><thead><tr><th rowspan="2">Programme</th><th colspan="3">Matchs</th><th colspan="3">Entraînements</th></tr><tr><th>Nb</th><th>Meilleur</th><th>Moyenne</th><th>Nb</th><th>Meilleur</th><th>Moyenne</th></tr></thead><tbody>'+bh+'</tbody></table>':'';
+$('fm-nm').textContent=M.length;$('fm-ne').textContent=E.length;
+var W=filtre==='match'?M:filtre==='entrainement'?E:V;
+$('fm-liste').innerHTML=W.length?W.map(function(f){var b=bilan(f),p=prog(f);return '<div class="fm-it'+(f.id===st.id?' on':'')+'"><div><span class="fm-badge '+(f.type==='match'?'m':'e')+'">'+(f.type==='match'?'Match':'Entraînement')+'</span> <b>'+esc(fdate(f.date)||'Sans date')+'</b>'+(f.lieu?' · '+esc(f.lieu):'')+'<br><small>'+esc(p.n)+' · '+b.n+' flèches · <b>'+b.t+'</b> pts · '+b.x+' mouches'+(f.id===st.id?' · <i>feuille en cours</i>':'')+'</small></div><div class="fm-act"><button type="button" data-o="'+f.id+'">Ouvrir</button><button type="button" data-c="'+f.id+'" title="Nouvelle feuille avec le même type, programme et tireur">Dupliquer</button><button type="button" data-x="'+f.id+'">Exporter</button><button type="button" data-s="'+f.id+'" class="fm-del">Supprimer</button></div></div>';}).join(''):'<p class="note">Aucune feuille '+(filtre==='match'?'de match':filtre==='entrainement'?'d’entraînement':'')+' pour l’instant.</p>';
+ligneSync();}
+function trouve(id){return vivantes().filter(function(f){return f.id===id;})[0];}
+$('fm-liste').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var f;
+if(b.dataset.o&&(f=trouve(b.dataset.o))){st=f;saveLoc();charger();liste();$('fm-outil').scrollIntoView({behavior:'smooth'});}
+else if(b.dataset.c&&(f=trouve(b.dataset.c))){st=neuve(f);st.lieu=f.lieu;L.push(st);touche();charger();$('fm-outil').scrollIntoView({behavior:'smooth'});}
+else if(b.dataset.x&&(f=trouve(b.dataset.x))){csvDl('feuille-'+(f.type||'')+'-'+(f.date||'')+'.csv',csvFeuille(f));}
+else if(b.dataset.s&&(f=trouve(b.dataset.s))){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Confirmer ?';setTimeout(function(){b.dataset.ok='';b.textContent='Supprimer';},3000);return;}
+var i=L.indexOf(f);L[i]={id:f.id,del:true,maj:now()};if(st.id===f.id){st=vivantes().sort(function(a,b){return(b.maj||'')>(a.maj||'')?1:-1;})[0];if(!st){st=neuve(f);L.push(st);}charger();}saveLoc();marquer();liste();}});
+document.querySelectorAll('[data-filtre]').forEach(function(b){b.onclick=function(){filtre=b.dataset.filtre;document.querySelectorAll('[data-filtre]').forEach(function(x){x.classList.toggle('on',x===b);});liste();};});
+$('fm-exp-tout').onclick=function(){var rows=[['Type','Date','Lieu','Programme','Tireur','Flèches','Total','Mouches','10','Notes']];vivantes().forEach(function(f){var b=bilan(f);rows.push([f.type==='match'?'Match':'Entraînement',f.date,f.lieu,prog(f).n,f.nom,b.n,b.t,b.x,b.d,f.note||'']);});csvDl('mes-feuilles-arbalete.csv',rows);};
+/* ---------- compte MonTirSportif (pont du guide) ---------- */
+var sync={etat:'',email:''},pont=null,pret=false,nReq=0,tSync=0;
+function majLoc(){try{return localStorage.getItem(MK)||'';}catch(e){return'';}}
+function marquer(apres){var t=Math.max(Date.now(),(Date.parse(apres||majLoc())||0)+1);try{localStorage.setItem(MK,new Date(t).toISOString());}catch(e){}pousser();}
+function pousser(){clearTimeout(tSync);tSync=setTimeout(envoyer,600);}
+function compact(){/* les traces de suppression de plus de 120 jours sont oubliées */var lim=new Date(Date.now()-120*864e5).toISOString();return L.filter(function(f){return !vide(f)&&(!f.del||(f.maj||'')>lim);});}
+function envoyer(){if(!pret||!pont||!pont.contentWindow)return;var v={f:compact()};try{if(JSON.stringify(v).length>48000){sync.etat='plein';ligneSync();return;}pont.contentWindow.postMessage({mts:'don',op:'sync',id:++nReq,cle:CLE,v:v,maj:majLoc()},GUIDE);}catch(e){}}
+function fusion(R){var parId={},change=false;L.forEach(function(f){parId[f.id]=f;});
+R.forEach(function(r){if(!r||typeof r!=='object'||typeof r.id!=='string')return;var l=parId[r.id];if(!l){parId[r.id]=r;L.push(r);change=true;}else if((r.maj||'')>(l.maj||'')){L[L.indexOf(l)]=r;parId[r.id]=r;change=true;if(st.id===r.id)st=r;}});
+var plus=false;L.forEach(function(f){var r=R.filter(function(x){return x&&x.id===f.id;})[0];if(!r||(f.maj||'')>(r.maj||''))plus=true;});return{change:change,plus:plus};}
+function ligneSync(){var el=$('fm-sync');if(!el)return;var h='Vos feuilles sont gardées sur cet appareil.';
+if(sync.etat==='ok')h='☁ Feuilles enregistrées sur cet appareil et dans votre compte MonTirSportif'+(sync.email?' ('+esc(sync.email)+')':'')+'.';
+else if(sync.etat==='plein')h='Trop de feuilles pour le compte : exportez puis supprimez les plus anciennes pour reprendre l’enregistrement dans le compte.';
+else if(sync.etat==='off'||sync.etat==='err')h='Feuilles gardées sur cet appareil. L’enregistrement dans votre compte MonTirSportif n’est pas disponible pour le moment.';
+else if(sync.etat==='local')h='Feuilles gardées sur cet appareil. <a href="'+GUIDE+'/mon-espace.html#me-compte" target="_blank" rel="noopener">Connectez-vous à votre compte MonTirSportif ↗</a> pour retrouver vos matchs et entraînements sur tous vos appareils.';
+if(el.innerHTML!==h)el.innerHTML=h;}
+window.addEventListener('message',function(e){var d=e.data;if(e.origin!==GUIDE||!pont||e.source!==pont.contentWindow||!d||d.mts!=='don')return;
+if(d.op==='pret'){pret=true;envoyer();return;}if(d.op!=='rep'||d.cle!==CLE)return;sync.etat=d.etat||'';sync.email=d.email||'';
+var v=d.v,m=d.maj||'',loc=majLoc();if(v&&typeof v==='object'&&Array.isArray(v.f)&&m&&m!==loc){var r=fusion(v.f);if(!st||st.del||!trouve(st.id)){st=vivantes()[0]||neuve();if(L.indexOf(st)<0)L.push(st);}saveLoc();
+if(r.plus)marquer(m);else try{localStorage.setItem(MK,m);}catch(x){}if(r.change){charger();}}else if(!loc&&L.length){marquer();}liste();});
+function ouvrirPont(){pont=document.createElement('iframe');pont.src=GUIDE+'/donnees-pont.html';pont.title='Mes feuilles de marque MonTirSportif';pont.setAttribute('aria-hidden','true');pont.tabIndex=-1;pont.style.cssText='position:absolute;width:0;height:0;border:0;visibility:hidden';document.body.appendChild(pont);}
+window.addEventListener('storage',function(e){if(e.key!==LK)return;L=S_get(LK,[]);var s=trouve(st.id);if(s)st=s;charger();liste();});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')envoyer();});
+saveLoc();charger();liste();if(location.protocol==='https:')ouvrirPont();})();</script>
 </body>
 </html>
