@@ -1,6 +1,6 @@
 /* MonTirSportif – site Arbalète : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-iau-2026-12-22-navigation-visuels';
+var VERSION = 'mts-iau-2026-12-22-verification';
 var PRECACHE = [
   "./",
   "a-propos.html",
@@ -36,7 +36,7 @@ var PRECACHE = [
   "visee.html",
   "offline.html",
   "img/icones.svg",
-  "css/site.css?v=20261213stab2",
+  "css/site.css?v=20261222verif",
   "fonts/barlow-condensed-latin-600-normal.woff2",
   "fonts/barlow-condensed-latin-700-normal.woff2",
   "fonts/inter-latin-400-normal.woff2",
@@ -50,9 +50,9 @@ var PRECACHE = [
   "img/picto-arbalete.webp",
   "js/listen.js?v=20261212iau",
   "js/compte-sync.js?v=20261221",
-  "js/nav.js?v=20261213stabq14",
-  "js/search.js?v=20261212iauq14",
-  "js/share.js?v=20261212iauq14",
+  "js/nav.js?v=20261222verif",
+  "js/search.js?v=20261222verif",
+  "js/share.js?v=20261222verif",
   "js/search-index.js",
   "manifest.webmanifest"
 ];
