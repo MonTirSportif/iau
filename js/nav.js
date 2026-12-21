@@ -55,6 +55,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     'lacher.html': ['Le lâcher', 'technique.html'],
     'outils.html': ['Mes outils', 'index.html'],
     'outils/minuterie.html': ['La minuterie de volée', 'outils.html'],
+    'outils/commandements.html': ['Les commandements de la finale', 'outils.html'],
     'outils/feuille-de-marque.html': ['La feuille de marque', 'outils.html'],
     'outils/carnet.html': ['Le carnet de séance', 'outils.html'],
     'outils/plan-de-saison.html': ['Mon plan de saison', 'outils.html'],
