@@ -164,7 +164,7 @@ function build(){var n=N('cm-n',16),tir=N('cm-tir',50,10),elim=$('cm-elim').chec
 {k:'pause',cmd:'Pause',say:'Pause',dur:30,cls:'pause',txt:'Restez en position. Envoyez votre première cible de match.',step:'Pause — 30 s'}];
 for(var c=1;c<=n;c++){q.push({k:'charge',coup:c,cmd:'Chargez',dur:N('cm-charge',30,5),cls:'charge',txt:'Bandez l’arc, posez le trait, mettez-vous en position de tir.',btn:'Tirez',step:'Coup '+c+' / '+n+' — Chargez, Tirez ('+tir+' s), Stop'+(elim&&c>=10&&c<n?' · élimination':'')});
 q.push({k:'tir',coup:c,cmd:'Tirez',dur:tir,cls:'tir',txt:tir+' secondes pour tirer le coup.',btn:'Stop',end:'Stop',warn:10});
-if(c<n)q.push({k:'cible',coup:c,cmd:'Stop',say:elim&&c>=10?'Élimination du dernier classé':'',dur:N('cm-cible',30,5),cls:'cible',txt:(elim&&c>=10?'Élimination : le dernier classé quitte la finale. ':'')+'1. Rentrez la cible et dégagez le trait. 2. Déposez la cible tirée derrière vous. 3. Positionnez et envoyez la cible de match suivante.'});}
+if(c<n)q.push({k:'cible',coup:c,cmd:'Stop',say:elim&&c>=10?'Élimination du dernier classé':'',elim:elim&&c>=10,dur:N('cm-cible',30,5),cls:'cible',txt:'1. Rentrez la cible et dégagez le trait. 2. Déposez la cible tirée derrière vous. 3. Positionnez et envoyez la cible de match suivante.'});}
 return q;}
 function fmt(s){s=Math.max(0,Math.ceil(s));var m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x;}
 function beep(n,len){if(!$('cm-son').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();var t=ac.currentTime+.05;len=len||.45;for(var j=0;j<n;j++){var s=t+j*(len+.25),o=ac.createOscillator(),g=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();o.type='sine';o.frequency.value=2700;lfo.frequency.value=28;lg.gain.value=90;lfo.connect(lg);lg.connect(o.frequency);o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.55,s+.02);g.gain.setValueAtTime(.55,s+len);g.gain.exponentialRampToValueAtTime(.0001,s+len+.04);o.start(s);lfo.start(s);o.stop(s+len+.06);lfo.stop(s+len+.06);}}catch(e){}}
@@ -189,7 +189,7 @@ $('cm-test').onclick=function(){unlock();hush();speak('Chargez. Tirez. Stop.',tr
 function steps(){var h='',last='';seq.forEach(function(p,j){if(!p.step)return;var on=(j===i)||(p.k==='charge'&&i>j&&i<=j+2&&(seq[i]&&seq[i].coup===p.coup));var done=i>j&&!on;h+='<li class="'+(on?'on':done?'done':'')+'">'+p.step+'</li>';});stE.innerHTML=h;}
 function show(){var p=seq[i];if(!p){return;}cmdE.textContent=p.k==='cible'?'Stop — changez de cible':p.cmd;tmE.textContent=fmt(left);
 var w=p.warn&&left<=p.warn;disp.className='cm-disp '+(w?'warn':p.cls);
-txE.textContent=p.k==='prep'&&left<=120?'Deux minutes : entraîneurs et aides quittent le pas de tir.':p.k==='essai'&&left<=30?'Plus que 30 secondes de tirs d’essais.':p.txt;
+txE.textContent=(p.elim?'Élimination : le dernier classé quitte la finale. ':'')+(p.k==='prep'&&left<=120&&p.dur>120?'Deux minutes : entraîneurs et aides quittent le pas de tir.':p.k==='essai'&&left<=30?'Plus que 30 secondes de tirs d’essais.':p.txt);
 inE.textContent=(paused?'En pause · ':'')+(p.coup?'Coup '+p.coup+' / '+N('cm-n',16):p.k==='prep'?'Préparation':p.k==='essai'?'Tirs d’essais':'Pause');
 act.hidden=!p.btn;act.textContent=p.btn||'';}
 function enter(j){i=j;said={};var p=seq[i];if(!p){finish();return;}left=p.dur;
@@ -197,7 +197,7 @@ if(p.k==='prep'||p.k==='charge')sig('appel');else if(p.k==='essai'||p.k==='tir')
 say(p.say!==undefined?p.say:p.cmd);if($('cm-lire').checked&&p.k!=='tir'&&p.k!=='charge')say(p.txt);if($('cm-lire').checked&&p.k==='charge'&&p.coup===1)say(p.txt);steps();show();}
 function endPhase(){var p=seq[i];if(p.end){say(p.end);sig('fin');}
 if(p.k==='tir'&&i===seq.length-1){finish(true);return;}var j=i+1;while(seq[j]&&seq[j].dur<=0&&seq[j].k!=='tir')j++;enter(j);}
-function finish(){stop();if(i>=0&&i<seq.length)setTimeout(function(){sig('recup');},1500);i=seq.length;cmdE.textContent='Fin de la finale';tmE.textContent='0:00';txE.textContent='La séquence est terminée. Bravo !';inE.textContent='';disp.className='cm-disp stop';act.hidden=true;go.textContent='Recommencer';nx.disabled=true;steps();}
+function finish(){stop();if(i>=0&&i<seq.length){say('Fin de la finale');if($('cm-lire').checked)say('Récupérez vos cibles et vos traits.');setTimeout(function(){sig('recup');},1500);}i=seq.length;cmdE.textContent='Fin de la finale';tmE.textContent='0:00';txE.textContent='La séquence est terminée. Bravo !';inE.textContent='';disp.className='cm-disp stop';act.hidden=true;go.textContent='Recommencer';nx.disabled=true;steps();}
 function tick(){if(paused||i<0||i>=seq.length)return;left-=.25;var p=seq[i];
 (p.at||[]).forEach(function(a){if(!said[a[0]]&&left<=a[0]&&p.dur>a[0]){said[a[0]]=1;say(a[1]);if($('cm-lire').checked&&a[2])say(a[2]);beep(1,.2);}});
 if(p.k==='tir'&&$('cm-decompte').checked){[30,10,5,4,3,2,1].forEach(function(s){if(!said['t'+s]&&left<=s&&left>s-1){said['t'+s]=1;say(s>=10?s+' secondes':String(s));}});}
