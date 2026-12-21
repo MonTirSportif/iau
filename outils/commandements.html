@@ -71,6 +71,7 @@
 .cm-steps li.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);font-weight:600}
 .cm-steps li.done{opacity:.55}
 .tool button.big{font-size:1.15rem;padding:.75rem 1.4rem}
+.cm-sig{margin:.4rem 0;padding:.5rem .8rem;border-radius:10px;background:#1b2430;color:#fff;font-weight:600}.cm-sigtest{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.5rem}.cm-sigtest span{font-size:.9rem;color:var(--mut)}.cm-sigtest button{padding:.35rem .8rem!important;font-size:.88rem!important}.tool button.danger{background:#b3261e;border-color:#b3261e;color:#fff;font-weight:700}
 .cm-vox{border:1px solid var(--line);border-radius:14px;padding:.4rem .8rem .6rem;margin:.6rem 0}.cm-vox legend{font-weight:600;padding:0 .3rem}.cm-vox input[type=range]{padding:0}
 </style>
 <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
@@ -88,12 +89,14 @@
 <label>Commencer par<select id="cm-debut"><option value="0">La préparation (10 min)</option><option value="1">Les tirs d’essais (10 min)</option><option value="2">La pause (30 s)</option><option value="3">Le premier coup de finale</option></select></label>
 </div>
 <fieldset class="cm-vox"><legend>Synthèse vocale</legend>
-<div class="row"><label><input type="checkbox" id="cm-voix" checked style="width:auto"> Annoncer les commandements</label><label><input type="checkbox" id="cm-lire" checked style="width:auto"> Lire aussi les consignes</label><label><input type="checkbox" id="cm-decompte" checked style="width:auto"> Annoncer le temps restant (30 s, 10 s, 5… 1)</label><label><input type="checkbox" id="cm-son" checked style="width:auto"> Signaux sonores</label></div>
+<div class="row"><label><input type="checkbox" id="cm-voix" checked style="width:auto"> Annoncer les commandements</label><label><input type="checkbox" id="cm-lire" checked style="width:auto"> Lire aussi les consignes</label><label><input type="checkbox" id="cm-decompte" checked style="width:auto"> Annoncer le temps restant (30 s, 10 s, 5… 1)</label><label><input type="checkbox" id="cm-son" checked style="width:auto"> Signaux sonores (sifflet)</label></div>
 <div class="row"><label>Voix<select id="cm-vsel"><option value="">Voix française par défaut</option></select></label><label>Vitesse <span id="cm-rate-v">1</span><input type="range" id="cm-rate" min="0.6" max="1.4" step="0.05" value="1"></label><label>Volume <span id="cm-vol-v">100 %</span><input type="range" id="cm-vol" min="0.2" max="1" step="0.05" value="1"></label><label>&nbsp;<button type="button" id="cm-test">🔊 Tester la voix</button></label></div>
+<div class="cm-sigtest"><span>Tester les signaux :</span><button type="button" data-sig="appel">2 · Appel</button><button type="button" data-sig="debut">1 · Début du tir</button><button type="button" data-sig="fin">2 · Fin du tir</button><button type="button" data-sig="recup">3 · Récupération</button><button type="button" data-sig="danger">4+ · Danger</button></div>
 <p class="note" id="cm-vnote" hidden>La synthèse vocale n’est pas disponible dans ce navigateur : seuls les signaux sonores seront joués.</p>
 </fieldset>
 <div class="cm-disp" id="cm-disp" role="timer" aria-live="polite"><div class="cm-cmd" id="cm-cmd">Prêt</div><div class="cm-time" id="cm-time">10:00</div><div class="cm-txt" id="cm-txt">Appuyez sur Démarrer pour lancer la séquence.</div><div class="cm-info" id="cm-info"></div></div>
-<div class="btns"><button class="pri big" id="cm-go">Démarrer</button><button class="big" id="cm-act" hidden>Tirez</button><button id="cm-pause" disabled>Pause</button><button id="cm-next" disabled>Phase suivante</button><button id="cm-reset">Réinitialiser</button><button id="cm-fs">Plein écran</button></div>
+<div class="btns"><button class="pri big" id="cm-go">Démarrer</button><button class="big" id="cm-act" hidden>Tirez</button><button id="cm-pause" disabled>Pause</button><button id="cm-next" disabled>Phase suivante</button><button id="cm-reset">Réinitialiser</button><button id="cm-fs">Plein écran</button><button id="cm-danger" class="danger">⚠ Danger : cessez le tir</button></div>
+<p class="cm-sig" id="cm-sig" hidden aria-live="assertive"></p>
 <ol class="cm-steps" id="cm-steps"></ol>
 <p class="note no-print">Gardez l’écran allumé : la minuterie empêche la mise en veille quand le navigateur le permet. La synthèse vocale utilise les voix françaises de votre appareil ; sur iPhone, vérifiez que le mode silencieux est désactivé. Vos réglages de voix sont mémorisés sur cet appareil.</p>
 </div></section>
@@ -109,7 +112,16 @@
 <tr><td>218.9.3</td><td>« Stop »</td><td>Après le tir du dernier athlète ou à la fin des 50 secondes (infraction : 218.12.4).</td></tr>
 </tbody></table>
 <p>Après le commandement « Stop », l’athlète&nbsp;:</p><ol><li>rentre la cible et dégage le trait&nbsp;;</li><li>dépose la cible tirée derrière lui&nbsp;;</li><li>positionne et envoie la cible de match suivante.</li></ol>
-<p class="note">Le règlement ne fixe pas de durée pour « Chargez » ni pour le changement de cible : la minuterie vous laisse les régler.</p></section>
+<p class="note">Le règlement ne fixe pas de durée pour « Chargez » ni pour le changement de cible : la minuterie vous laisse les régler.</p>
+<h3>Les signaux sonores du pas de tir</h3><p>Sur un pas de tir, les coups de sifflet ou avertisseurs cadrent les volées et la sécurité. La minuterie les joue à chaque étape.</p>
+<table><thead><tr><th>Signal</th><th>Signification</th><th>Dans la minuterie</th></tr></thead><tbody>
+<tr><td>2 signaux</td><td>Appel des tireurs sur la ligne de tir</td><td>Début de la préparation, « Chargez »</td></tr>
+<tr><td>1 signal</td><td>Début du tir</td><td>Début des tirs d’essais, « Tirez »</td></tr>
+<tr><td>2 signaux</td><td>Fin du tir / changement de série</td><td>« Stop »</td></tr>
+<tr><td>3 signaux</td><td>Récupération des traits</td><td>Fin de la finale</td></tr>
+<tr><td>4 signaux ou plus</td><td>Danger : arrêt immédiat du tir (1 signal pour reprendre, selon le règlement local)</td><td>Bouton « Danger : cessez le tir », puis « Reprise du tir »</td></tr>
+</tbody></table>
+<p class="note">Source : <a href="http://arbaletefield.free.fr/modeemploi.html" target="_blank" rel="noopener">arbaletefield.free.fr – mode d’emploi</a>.</p></section>
 <div class="nextnav"><a href="minuterie.html"><small>← Outil précédent</small><b>La minuterie de volée</b></a><a class="r" href="feuille-de-marque.html"><small>Outil suivant →</small><b>La feuille de marque</b></a></div><p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://iau.montirsportif.com/outils/commandements.html</p></main>
 <footer>
   <img class="footlogo" src="../img/logo.webp" alt="MonTirSportif" width="700" height="449">
@@ -141,7 +153,9 @@ q.push({k:'tir',coup:c,cmd:'Tirez',dur:50,cls:'tir',txt:'50 secondes pour tirer 
 if(c<n)q.push({k:'cible',coup:c,cmd:'Stop',say:'',dur:N('cm-cible',30,5),cls:'cible',txt:'1. Rentrez la cible et dégagez le trait. 2. Déposez la cible tirée derrière vous. 3. Positionnez et envoyez la cible de match suivante.'});}
 return q;}
 function fmt(s){s=Math.max(0,Math.ceil(s));var m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x;}
-function beep(n,len){if(!$('cm-son').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var t=ac.currentTime;len=len||.5;for(var j=0;j<n;j++){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=1200;o.connect(g);g.connect(ac.destination);var s=t+j*(len+.3);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.5,s+.02);g.gain.setValueAtTime(.5,s+len);g.gain.exponentialRampToValueAtTime(.0001,s+len+.05);o.start(s);o.stop(s+len+.08);}}catch(e){}}
+function beep(n,len){if(!$('cm-son').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();var t=ac.currentTime+.05;len=len||.45;for(var j=0;j<n;j++){var s=t+j*(len+.25),o=ac.createOscillator(),g=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();o.type='sine';o.frequency.value=2700;lfo.frequency.value=28;lg.gain.value=90;lfo.connect(lg);lg.connect(o.frequency);o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.55,s+.02);g.gain.setValueAtTime(.55,s+len);g.gain.exponentialRampToValueAtTime(.0001,s+len+.04);o.start(s);lfo.start(s);o.stop(s+len+.06);lfo.stop(s+len+.06);}}catch(e){}}
+var SIG={appel:[2,'Appel des tireurs sur la ligne de tir'],debut:[1,'Début du tir'],fin:[2,'Fin du tir / changement de série'],recup:[3,'Récupération des traits'],danger:[5,'Danger : arrêt immédiat du tir'],reprise:[1,'Reprise du tir']};
+function sig(k){var s=SIG[k];beep(s[0],k==='danger'?.35:.45);var e=$('cm-sig');if(e){e.textContent='🔔 '+(k==='danger'?'4 signaux ou plus':s[0]+(s[0]>1?' signaux':' signal'))+' : '+s[1];e.hidden=false;clearTimeout(sig.t);sig.t=setTimeout(function(){e.hidden=true;},6000);}}
 var SS='speechSynthesis' in window,voices=[],vsel=$('cm-vsel'),PREF='mts-iau-cmd-voix';
 function store(){try{localStorage.setItem(PREF,JSON.stringify({v:vsel.value,r:$('cm-rate').value,o:$('cm-vol').value,a:$('cm-voix').checked,l:$('cm-lire').checked,d:$('cm-decompte').checked}));}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(PREF)||'null');}catch(e){return null;}}
@@ -156,6 +170,7 @@ function speak(t,force){if(!t||!SS||(!force&&!$('cm-voix').checked))return;try{v
 function say(t){speak(t);}
 function hush(){try{if(SS)speechSynthesis.cancel();}catch(e){}}
 function unlock(){if(!SS||unlock.done)return;unlock.done=1;try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}}
+document.querySelectorAll('[data-sig]').forEach(function(b){b.onclick=function(){var c=$('cm-son'),was=c.checked;c.checked=true;sig(b.dataset.sig);c.checked=was;};});
 $('cm-test').onclick=function(){unlock();hush();speak('Chargez. Tirez. Stop.',true);};
 function steps(){var h='',last='';seq.forEach(function(p,j){if(!p.step)return;var on=(j===i)||(p.k==='charge'&&i>j&&i<=j+2&&(seq[i]&&seq[i].coup===p.coup));var done=i>j&&!on;h+='<li class="'+(on?'on':done?'done':'')+'">'+p.step+'</li>';});stE.innerHTML=h;}
 function show(){var p=seq[i];if(!p){return;}cmdE.textContent=p.k==='cible'?'Stop — changez de cible':p.cmd;tmE.textContent=fmt(left);
@@ -164,13 +179,13 @@ txE.textContent=p.k==='prep'&&left<=120?'Deux minutes : entraîneurs et aides qu
 inE.textContent=(paused?'En pause · ':'')+(p.coup?'Coup '+p.coup+' / '+N('cm-n',10):p.k==='prep'?'Préparation':p.k==='essai'?'Tirs d’essais':'Pause');
 act.hidden=!p.btn;act.textContent=p.btn||'';}
 function enter(j){i=j;said={};var p=seq[i];if(!p){finish();return;}left=p.dur;
-if(p.k==='tir')beep(1);else if(p.k==='charge')beep(1,.25);else if(p.k!=='cible')beep(2,.3);
+if(p.k==='prep'||p.k==='charge')sig('appel');else if(p.k==='essai'||p.k==='tir')sig('debut');
 say(p.say!==undefined?p.say:p.cmd);if($('cm-lire').checked&&p.k!=='tir'&&p.k!=='charge')say(p.txt);if($('cm-lire').checked&&p.k==='charge'&&p.coup===1)say(p.txt);steps();show();}
-function endPhase(){var p=seq[i];if(p.end){say(p.end);beep(3,.3);}
+function endPhase(){var p=seq[i];if(p.end){say(p.end);sig('fin');}
 if(p.k==='tir'&&i===seq.length-1){finish(true);return;}enter(i+1);}
-function finish(){stop();i=seq.length;cmdE.textContent='Fin de la finale';tmE.textContent='0:00';txE.textContent='La séquence est terminée. Bravo !';inE.textContent='';disp.className='cm-disp stop';act.hidden=true;go.textContent='Recommencer';nx.disabled=true;steps();}
+function finish(){stop();if(i>=0&&i<seq.length)setTimeout(function(){sig('recup');},1500);i=seq.length;cmdE.textContent='Fin de la finale';tmE.textContent='0:00';txE.textContent='La séquence est terminée. Bravo !';inE.textContent='';disp.className='cm-disp stop';act.hidden=true;go.textContent='Recommencer';nx.disabled=true;steps();}
 function tick(){if(paused||i<0||i>=seq.length)return;left-=.25;var p=seq[i];
-(p.at||[]).forEach(function(a){if(!said[a[0]]&&left<=a[0]){said[a[0]]=1;say(a[1]);if($('cm-lire').checked&&a[2])say(a[2]);beep(1,.25);}});
+(p.at||[]).forEach(function(a){if(!said[a[0]]&&left<=a[0]){said[a[0]]=1;say(a[1]);if($('cm-lire').checked&&a[2])say(a[2]);beep(1,.2);}});
 if(p.k==='tir'&&$('cm-decompte').checked){[30,10,5,4,3,2,1].forEach(function(s){if(!said['t'+s]&&left<=s&&left>s-1){said['t'+s]=1;say(s>=10?s+' secondes':String(s));}});}
 if(p.k==='essai'&&$('cm-decompte').checked){[60].forEach(function(s){if(!said['e'+s]&&left<=s){said['e'+s]=1;say('Une minute');}});}
 if(left<=0){endPhase();return;}show();}
@@ -178,10 +193,11 @@ function stop(){clearInterval(timer);timer=null;pz.disabled=true;if(lock){try{lo
 function start(){unlock();hush();seq=build();paused=false;clearInterval(timer);timer=setInterval(tick,250);pz.disabled=false;pz.textContent='Pause';nx.disabled=false;go.textContent='Recommencer';
 try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){lock=l;}).catch(function(){});}catch(e){}
 var d=+$('cm-debut').value,j=d<3?d:3;enter(j);}
-function reset(){stop();hush();seq=build();i=-1;paused=false;cmdE.textContent='Prêt';tmE.textContent=fmt([600,600,30,N('cm-charge',30,5)][+$('cm-debut').value]);txE.textContent='Appuyez sur Démarrer pour lancer la séquence.';inE.textContent='';disp.className='cm-disp';act.hidden=true;go.textContent='Démarrer';nx.disabled=true;stE.innerHTML=seq.filter(function(p){return p.step;}).map(function(p){return '<li>'+p.step+'</li>';}).join('');}
+function reset(){stop();hush();if(typeof danger!=='undefined'&&danger){danger=false;$('cm-danger').textContent='⚠ Danger : cessez le tir';}seq=build();i=-1;paused=false;cmdE.textContent='Prêt';tmE.textContent=fmt([600,600,30,N('cm-charge',30,5)][+$('cm-debut').value]);txE.textContent='Appuyez sur Démarrer pour lancer la séquence.';inE.textContent='';disp.className='cm-disp';act.hidden=true;go.textContent='Démarrer';nx.disabled=true;stE.innerHTML=seq.filter(function(p){return p.step;}).map(function(p){return '<li>'+p.step+'</li>';}).join('');}
 go.onclick=start;$('cm-reset').onclick=reset;
 act.onclick=function(){if(i>=0&&i<seq.length)endPhase();};
 nx.onclick=function(){if(i>=0&&i<seq.length){var p=seq[i];if(p.end&&p.k!=='tir'){say(p.end);}if(p.k==='tir'&&i===seq.length-1){say('Stop');finish();return;}enter(i+1);}};
+var danger=false;$('cm-danger').onclick=function(){if(!danger){danger=true;paused=true;hush();sig('danger');say('Danger. Cessez le tir. Cessez le tir.');this.textContent='▶ Reprise du tir';disp.className='cm-disp stop';cmdE.textContent='DANGER — CESSEZ LE TIR';txE.textContent='Arrêt immédiat du tir. Arbalète désarmée, pointée vers les cibles. Attendez le signal de reprise.';pz.disabled=true;}else{danger=false;sig('reprise');say('Reprise du tir');this.textContent='⚠ Danger : cessez le tir';if(i>=0&&i<seq.length){paused=false;pz.disabled=false;pz.textContent='Pause';show();}else{reset();}}};
 pz.onclick=function(){paused=!paused;this.textContent=paused?'Reprendre':'Pause';try{paused?speechSynthesis.cancel():0;}catch(e){}show();};
 $('cm-fs').onclick=function(){try{if(document.fullscreenElement)document.exitFullscreen();else disp.requestFullscreen();}catch(e){}};
 ['cm-n','cm-charge','cm-cible','cm-debut'].forEach(function(id){$(id).addEventListener('change',function(){if(i<0)reset();});});
