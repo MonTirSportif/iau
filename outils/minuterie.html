@@ -162,6 +162,7 @@ $('mt-pause').onclick=function(){st.paused=!st.paused;speak(st.paused?'Pause':'R
 $('mt-fs').onclick=function(){try{if(document.fullscreenElement)document.exitFullscreen();else disp.requestFullscreen();}catch(e){}};
 mode.onchange=function(){libIn.disabled=mode.value!=='lib';$('mt-l1').hidden=mode.value!=='lib';nIn.value=mode.value==='m10'||mode.value==='mx'?1:mode.value==='m30'?2:mode.value==='ee'||mode.value==='es'||mode.value==='i3e'?2:mode.value==='mp'?5:mode.value==='fs'?20:10;$('mt-aide').textContent=AIDE[mode.value];reset();};
 libIn.oninput=show;nIn.oninput=show;$('mt-aide').textContent=AIDE.fe;show();
+try{var q=new URLSearchParams(location.search).get('prog');if(q&&P[q]){mode.value=q;mode.onchange();}}catch(e){}
 })();</script>
 </body>
 </html>
