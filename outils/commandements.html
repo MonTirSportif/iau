@@ -81,9 +81,22 @@
 <header><div class="bar"><a class="logo" href="../index.html" aria-label="MonTirSportif Arbalète — accueil"><img src="../img/logo.webp" alt="MonTirSportif" width="700" height="449"></a>
 <nav id="nav"><a href="../index.html" style="--navc:#e5473d">Accueil</a><a href="../disciplines.html" style="--navc:#2c6fb7">Les épreuves</a><a href="../debuter.html" style="--navc:#c2410c">Débuter</a><a href="../technique.html" style="--navc:#c2410c">Technique</a><a href="../outils.html" class="on" style="--navc:#12938a">Mes outils</a><a href="../materiel.html" style="--navc:#12938a">Le matériel</a><a href="../securite.html" style="--navc:#5a6676">Sécurité</a><a href="../reglements.html" style="--navc:#7656d6">Règlements</a><a href="../questions-frequentes.html" style="--navc:#44546a">Questions fréquentes</a></nav><button type="button" class="srch-btn" id="srch-btn" aria-label="Rechercher dans le site" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Rechercher</span></button></div></header>
 <main class="view" id="commandements" style="--acc:#12938a"><div class="theme-head"><img class="th-illus" src="../img/illus/crossbow-12938a.svg" alt="" width="400" height="300"><a class="back" href="../index.html">← Retour</a><button type="button" class="print-btn" onclick="window.print()" title="Imprimer cette page ou l’enregistrer en PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button><div class="kicker"><a href="../outils.html" style="color:inherit;text-decoration:none">Mes outils</a></div><h1>Minuterie des commandements de la finale</h1><p class="lead">Le déroulement de la finale, commandement par commandement : la minuterie annonce chaque commandement à voix haute, compte le temps et vous rappelle ce que vous avez le droit de faire.</p><nav class="somm" aria-label="Sommaire"><p class="somm-t">Sommaire</p><ul><li><a href="#cm-outil">La minuterie des commandements</a><span> — Outil</span></li><li><a href="#cm-regle">Les commandements de la règle 218</a><span> — Rappel</span></li></ul></nav></div>
-<section id="cm-outil" class="first"><div class="kicker">Outil</div><h2>La minuterie des commandements</h2><p>Lancez la minuterie : elle enchaîne la préparation, les tirs d’essais, la pause, puis les coups de finale. Pendant « Chargez », appuyez sur <b>Tirez</b> quand vous êtes prêt (ou laissez le délai s’écouler) ; pendant le tir, appuyez sur <b>Stop</b> dès que le coup est parti.</p><div class="tool">
+<section id="cm-outil" class="first"><div class="kicker">Outil</div><h2>La minuterie des commandements</h2><p>Choisissez votre discipline : la minuterie se règle toute seule (durées, nombre de coups, éliminations). Lancez-la : elle enchaîne la préparation, les tirs d’essais, la pause, puis les coups de finale. Pendant « Chargez », appuyez sur <b>Tirez</b> quand vous êtes prêt (ou laissez le délai s’écouler) ; pendant le tir, appuyez sur <b>Stop</b> dès que le coup est parti.</p><div class="tool">
+<div class="row"><label>Discipline<select id="cm-disc">
+<option value="m10">Arbalète match 10 m – finale IAU (16 coups de 50 s)</option>
+<option value="m30">Arbalète match 30 m – finale IAU (16 coups de 50 s)</option>
+<option value="ent">Entraînement – finale courte (8 coups, préparation et essais réduits)</option>
+<option value="perso">Personnalisée</option>
+</select></label></div>
+<p class="note" id="cm-disc-note"></p>
 <div class="row">
-<label>Nombre de coups de finale<input type="number" id="cm-n" min="1" max="40" value="10"></label>
+<label>Préparation (min)<input type="number" id="cm-prep" min="0" max="30" value="10"></label>
+<label>Tirs d’essais (min)<input type="number" id="cm-ess" min="0" max="30" value="10"></label>
+<label>Temps par coup (s)<input type="number" id="cm-tir" min="10" max="300" value="50"></label>
+<label><input type="checkbox" id="cm-elim" checked style="width:auto"> Rappeler les éliminations (à partir du 10e coup)</label>
+</div>
+<div class="row">
+<label>Nombre de coups de finale<input type="number" id="cm-n" min="1" max="40" value="16"></label>
 <label>Temps pour « Chargez » (s)<input type="number" id="cm-charge" min="5" max="120" value="30"></label>
 <label>Changement de cible (s)<input type="number" id="cm-cible" min="5" max="180" value="30"></label>
 <label>Commencer par<select id="cm-debut"><option value="0">La préparation (10 min)</option><option value="1">Les tirs d’essais (10 min)</option><option value="2">La pause (30 s)</option><option value="3">Le premier coup de finale</option></select></label>
@@ -143,14 +156,15 @@ try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.
 <script>(function(){
 var $=function(i){return document.getElementById(i);},disp=$('cm-disp'),cmdE=$('cm-cmd'),tmE=$('cm-time'),txE=$('cm-txt'),inE=$('cm-info'),stE=$('cm-steps'),go=$('cm-go'),act=$('cm-act'),pz=$('cm-pause'),nx=$('cm-next');
 var ac=null,lock=null,timer=null,seq=[],i=-1,left=0,paused=false,said={};
+function mn(id,d){var v=parseInt($(id).value,10);return isNaN(v)?d:Math.max(0,v);}
 function N(id,d,mn){var v=parseInt($(id).value,10);return isNaN(v)?d:Math.max(mn||1,v);}
-function build(){var n=N('cm-n',10),q=[
-{k:'prep',cmd:'Début des 10 minutes de préparation',dur:600,cls:'prep',txt:'Prenez place à votre poste. Manipulation de l’arbalète et tirs à sec sans bander l’arc. En finale à 30 m : un seul fanion de vent.',at:[[120,'Deux minutes','Entraîneurs et aides quittent le pas de tir.']],step:'Préparation — 10 min'},
-{k:'essai',cmd:'Début des 10 minutes de tirs d’essais',dur:600,cls:'essai',txt:'Coups d’essai en nombre illimité.',at:[[30,'30 secondes','Fin des tirs d’essais dans 30 secondes.']],end:'Stop',step:'Tirs d’essais — 10 min'},
+function build(){var n=N('cm-n',16),tir=N('cm-tir',50,10),elim=$('cm-elim').checked&&n>10,q=[
+{k:'prep',cmd:'Début des '+mn('cm-prep',10)+' minutes de préparation',dur:mn('cm-prep',10)*60,cls:'prep',txt:'Prenez place à votre poste. Manipulation de l’arbalète et tirs à sec sans bander l’arc. En finale à 30 m : un seul fanion de vent.',at:[[120,'Deux minutes','Entraîneurs et aides quittent le pas de tir.']],step:'Préparation — '+mn('cm-prep',10)+' min'},
+{k:'essai',cmd:'Début des '+mn('cm-ess',10)+' minutes de tirs d’essais',dur:mn('cm-ess',10)*60,cls:'essai',txt:'Coups d’essai en nombre illimité.',at:[[30,'30 secondes','Fin des tirs d’essais dans 30 secondes.']],end:'Stop',step:'Tirs d’essais — '+mn('cm-ess',10)+' min'},
 {k:'pause',cmd:'Pause',say:'Pause',dur:30,cls:'pause',txt:'Restez en position. Envoyez votre première cible de match.',step:'Pause — 30 s'}];
-for(var c=1;c<=n;c++){q.push({k:'charge',coup:c,cmd:'Chargez',dur:N('cm-charge',30,5),cls:'charge',txt:'Bandez l’arc, posez le trait, mettez-vous en position de tir.',btn:'Tirez',step:'Coup '+c+' / '+n+' — Chargez, Tirez (50 s), Stop'});
-q.push({k:'tir',coup:c,cmd:'Tirez',dur:50,cls:'tir',txt:'50 secondes pour tirer le coup.',btn:'Stop',end:'Stop',warn:10});
-if(c<n)q.push({k:'cible',coup:c,cmd:'Stop',say:'',dur:N('cm-cible',30,5),cls:'cible',txt:'1. Rentrez la cible et dégagez le trait. 2. Déposez la cible tirée derrière vous. 3. Positionnez et envoyez la cible de match suivante.'});}
+for(var c=1;c<=n;c++){q.push({k:'charge',coup:c,cmd:'Chargez',dur:N('cm-charge',30,5),cls:'charge',txt:'Bandez l’arc, posez le trait, mettez-vous en position de tir.',btn:'Tirez',step:'Coup '+c+' / '+n+' — Chargez, Tirez ('+tir+' s), Stop'+(elim&&c>=10&&c<n?' · élimination':'')});
+q.push({k:'tir',coup:c,cmd:'Tirez',dur:tir,cls:'tir',txt:tir+' secondes pour tirer le coup.',btn:'Stop',end:'Stop',warn:10});
+if(c<n)q.push({k:'cible',coup:c,cmd:'Stop',say:elim&&c>=10?'Élimination du dernier classé':'',dur:N('cm-cible',30,5),cls:'cible',txt:(elim&&c>=10?'Élimination : le dernier classé quitte la finale. ':'')+'1. Rentrez la cible et dégagez le trait. 2. Déposez la cible tirée derrière vous. 3. Positionnez et envoyez la cible de match suivante.'});}
 return q;}
 function fmt(s){s=Math.max(0,Math.ceil(s));var m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x;}
 function beep(n,len){if(!$('cm-son').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();var t=ac.currentTime+.05;len=len||.45;for(var j=0;j<n;j++){var s=t+j*(len+.25),o=ac.createOscillator(),g=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();o.type='sine';o.frequency.value=2700;lfo.frequency.value=28;lg.gain.value=90;lfo.connect(lg);lg.connect(o.frequency);o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.55,s+.02);g.gain.setValueAtTime(.55,s+len);g.gain.exponentialRampToValueAtTime(.0001,s+len+.04);o.start(s);lfo.start(s);o.stop(s+len+.06);lfo.stop(s+len+.06);}}catch(e){}}
@@ -176,13 +190,13 @@ function steps(){var h='',last='';seq.forEach(function(p,j){if(!p.step)return;va
 function show(){var p=seq[i];if(!p){return;}cmdE.textContent=p.k==='cible'?'Stop — changez de cible':p.cmd;tmE.textContent=fmt(left);
 var w=p.warn&&left<=p.warn;disp.className='cm-disp '+(w?'warn':p.cls);
 txE.textContent=p.k==='prep'&&left<=120?'Deux minutes : entraîneurs et aides quittent le pas de tir.':p.k==='essai'&&left<=30?'Plus que 30 secondes de tirs d’essais.':p.txt;
-inE.textContent=(paused?'En pause · ':'')+(p.coup?'Coup '+p.coup+' / '+N('cm-n',10):p.k==='prep'?'Préparation':p.k==='essai'?'Tirs d’essais':'Pause');
+inE.textContent=(paused?'En pause · ':'')+(p.coup?'Coup '+p.coup+' / '+N('cm-n',16):p.k==='prep'?'Préparation':p.k==='essai'?'Tirs d’essais':'Pause');
 act.hidden=!p.btn;act.textContent=p.btn||'';}
 function enter(j){i=j;said={};var p=seq[i];if(!p){finish();return;}left=p.dur;
 if(p.k==='prep'||p.k==='charge')sig('appel');else if(p.k==='essai'||p.k==='tir')sig('debut');
 say(p.say!==undefined?p.say:p.cmd);if($('cm-lire').checked&&p.k!=='tir'&&p.k!=='charge')say(p.txt);if($('cm-lire').checked&&p.k==='charge'&&p.coup===1)say(p.txt);steps();show();}
 function endPhase(){var p=seq[i];if(p.end){say(p.end);sig('fin');}
-if(p.k==='tir'&&i===seq.length-1){finish(true);return;}enter(i+1);}
+if(p.k==='tir'&&i===seq.length-1){finish(true);return;}var j=i+1;while(seq[j]&&seq[j].dur<=0&&seq[j].k!=='tir')j++;enter(j);}
 function finish(){stop();if(i>=0&&i<seq.length)setTimeout(function(){sig('recup');},1500);i=seq.length;cmdE.textContent='Fin de la finale';tmE.textContent='0:00';txE.textContent='La séquence est terminée. Bravo !';inE.textContent='';disp.className='cm-disp stop';act.hidden=true;go.textContent='Recommencer';nx.disabled=true;steps();}
 function tick(){if(paused||i<0||i>=seq.length)return;left-=.25;var p=seq[i];
 (p.at||[]).forEach(function(a){if(!said[a[0]]&&left<=a[0]){said[a[0]]=1;say(a[1]);if($('cm-lire').checked&&a[2])say(a[2]);beep(1,.2);}});
@@ -192,15 +206,27 @@ if(left<=0){endPhase();return;}show();}
 function stop(){clearInterval(timer);timer=null;pz.disabled=true;if(lock){try{lock.release();}catch(e){}lock=null;}}
 function start(){unlock();hush();seq=build();paused=false;clearInterval(timer);timer=setInterval(tick,250);pz.disabled=false;pz.textContent='Pause';nx.disabled=false;go.textContent='Recommencer';
 try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){lock=l;}).catch(function(){});}catch(e){}
-var d=+$('cm-debut').value,j=d<3?d:3;enter(j);}
-function reset(){stop();hush();if(typeof danger!=='undefined'&&danger){danger=false;$('cm-danger').textContent='⚠ Danger : cessez le tir';}seq=build();i=-1;paused=false;cmdE.textContent='Prêt';tmE.textContent=fmt([600,600,30,N('cm-charge',30,5)][+$('cm-debut').value]);txE.textContent='Appuyez sur Démarrer pour lancer la séquence.';inE.textContent='';disp.className='cm-disp';act.hidden=true;go.textContent='Démarrer';nx.disabled=true;stE.innerHTML=seq.filter(function(p){return p.step;}).map(function(p){return '<li>'+p.step+'</li>';}).join('');}
+var d=+$('cm-debut').value,j=d<3?d:3;while(j<2&&seq[j].dur<=0)j++;enter(j);}
+function reset(){stop();hush();if(typeof danger!=='undefined'&&danger){danger=false;$('cm-danger').textContent='⚠ Danger : cessez le tir';}seq=build();i=-1;paused=false;cmdE.textContent='Prêt';tmE.textContent=fmt([mn('cm-prep',10)*60,mn('cm-ess',10)*60,30,N('cm-charge',30,5)][+$('cm-debut').value]);txE.textContent='Appuyez sur Démarrer pour lancer la séquence.';inE.textContent='';disp.className='cm-disp';act.hidden=true;go.textContent='Démarrer';nx.disabled=true;stE.innerHTML=seq.filter(function(p){return p.step;}).map(function(p){return '<li>'+p.step+'</li>';}).join('');}
 go.onclick=start;$('cm-reset').onclick=reset;
 act.onclick=function(){if(i>=0&&i<seq.length)endPhase();};
 nx.onclick=function(){if(i>=0&&i<seq.length){var p=seq[i];if(p.end&&p.k!=='tir'){say(p.end);}if(p.k==='tir'&&i===seq.length-1){say('Stop');finish();return;}enter(i+1);}};
 var danger=false;$('cm-danger').onclick=function(){if(!danger){danger=true;paused=true;hush();sig('danger');say('Danger. Cessez le tir. Cessez le tir.');this.textContent='▶ Reprise du tir';disp.className='cm-disp stop';cmdE.textContent='DANGER — CESSEZ LE TIR';txE.textContent='Arrêt immédiat du tir. Arbalète désarmée, pointée vers les cibles. Attendez le signal de reprise.';pz.disabled=true;}else{danger=false;sig('reprise');say('Reprise du tir');this.textContent='⚠ Danger : cessez le tir';if(i>=0&&i<seq.length){paused=false;pz.disabled=false;pz.textContent='Pause';show();}else{reset();}}};
 pz.onclick=function(){paused=!paused;this.textContent=paused?'Reprendre':'Pause';try{paused?speechSynthesis.cancel():0;}catch(e){}show();};
 $('cm-fs').onclick=function(){try{if(document.fullscreenElement)document.exitFullscreen();else disp.requestFullscreen();}catch(e){}};
-['cm-n','cm-charge','cm-cible','cm-debut'].forEach(function(id){$(id).addEventListener('change',function(){if(i<0)reset();});});
+var DISC={m10:{prep:10,ess:10,tir:50,n:16,charge:30,cible:30,elim:true,note:'Finale IAU (règle 218) : 8 finalistes, 10 min de préparation, 10 min d’essais illimités, puis 16 coups debout, un à la fois, 50 s chacun ; éliminations à partir du 10e coup.'},
+m30:{prep:10,ess:10,tir:50,n:16,charge:30,cible:30,elim:true,note:'Finale IAU (règle 218) au 30 m : même déroulement qu’au 10 m, tirée debout ; un seul fanion de vent autorisé.'},
+ent:{prep:3,ess:5,tir:50,n:8,charge:20,cible:20,elim:false,note:'Pour s’entraîner au rythme de la finale en moins de 25 minutes.'},
+perso:null};
+var PK='mts-iau-cmd-disc',CH=['cm-prep','cm-ess','cm-tir','cm-n','cm-charge','cm-cible','cm-elim'];
+function appliquer(k,init){var d=DISC[k];$('cm-disc-note').textContent=d?d.note:'Réglez librement chaque durée.';
+if(d){$('cm-prep').value=d.prep;$('cm-ess').value=d.ess;$('cm-tir').value=d.tir;$('cm-n').value=d.n;$('cm-charge').value=d.charge;$('cm-cible').value=d.cible;$('cm-elim').checked=d.elim;}
+else if(init){try{var p=JSON.parse(localStorage.getItem(PK)||'null');if(p&&p.v)CH.forEach(function(id){var e=$(id);if(p.v[id]==null)return;if(e.type==='checkbox')e.checked=!!p.v[id];else e.value=p.v[id];});}catch(e){}}
+memo();if(i<0)reset();}
+function memo(){try{var v={};CH.forEach(function(id){var e=$(id);v[id]=e.type==='checkbox'?e.checked:e.value;});localStorage.setItem(PK,JSON.stringify({d:$('cm-disc').value,v:v}));}catch(e){}}
+$('cm-disc').addEventListener('change',function(){appliquer(this.value);});
+CH.concat(['cm-debut']).forEach(function(id){$(id).addEventListener('change',function(){if(id!=='cm-debut'){var d=DISC[$('cm-disc').value];if(d){var dif=CH.some(function(x){var e=$(x),k={'cm-prep':'prep','cm-ess':'ess','cm-tir':'tir','cm-n':'n','cm-charge':'charge','cm-cible':'cible','cm-elim':'elim'}[x];return e.type==='checkbox'?e.checked!==d[k]:+e.value!==d[k];});if(dif){$('cm-disc').value='perso';$('cm-disc-note').textContent='Réglages personnalisés (modifiés à partir de la discipline choisie).';}}memo();}if(i<0)reset();});});
+(function(){var p=null;try{p=JSON.parse(localStorage.getItem(PK)||'null');}catch(e){}var k=p&&p.d&&(p.d in DISC)?p.d:'m10';$('cm-disc').value=k;appliquer(k,true);})();
 document.addEventListener('keydown',function(e){if(e.target.closest('input,select,textarea'))return;if(e.code==='Space'&&!act.hidden){e.preventDefault();act.click();}});
 reset();})();</script>
 </body>
