@@ -199,7 +199,7 @@ function endPhase(){var p=seq[i];if(p.end){say(p.end);sig('fin');}
 if(p.k==='tir'&&i===seq.length-1){finish(true);return;}var j=i+1;while(seq[j]&&seq[j].dur<=0&&seq[j].k!=='tir')j++;enter(j);}
 function finish(){stop();if(i>=0&&i<seq.length)setTimeout(function(){sig('recup');},1500);i=seq.length;cmdE.textContent='Fin de la finale';tmE.textContent='0:00';txE.textContent='La séquence est terminée. Bravo !';inE.textContent='';disp.className='cm-disp stop';act.hidden=true;go.textContent='Recommencer';nx.disabled=true;steps();}
 function tick(){if(paused||i<0||i>=seq.length)return;left-=.25;var p=seq[i];
-(p.at||[]).forEach(function(a){if(!said[a[0]]&&left<=a[0]){said[a[0]]=1;say(a[1]);if($('cm-lire').checked&&a[2])say(a[2]);beep(1,.2);}});
+(p.at||[]).forEach(function(a){if(!said[a[0]]&&left<=a[0]&&p.dur>a[0]){said[a[0]]=1;say(a[1]);if($('cm-lire').checked&&a[2])say(a[2]);beep(1,.2);}});
 if(p.k==='tir'&&$('cm-decompte').checked){[30,10,5,4,3,2,1].forEach(function(s){if(!said['t'+s]&&left<=s&&left>s-1){said['t'+s]=1;say(s>=10?s+' secondes':String(s));}});}
 if(p.k==='essai'&&$('cm-decompte').checked){[60].forEach(function(s){if(!said['e'+s]&&left<=s){said['e'+s]=1;say('Une minute');}});}
 if(left<=0){endPhase();return;}show();}
