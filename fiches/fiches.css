@@ -65,3 +65,5 @@
 .fiche section{padding:2rem 1rem}
 .fiche section.first{padding-top:.4rem}
 @media print{.fiche>.fiche-nav{display:none}}
+
+.fiche .subnav.fiches-nav{max-width:none;margin:0 0 .9rem;padding:0}
