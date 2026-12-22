@@ -1,6 +1,6 @@
 /* MonTirSportif – site Arbalète : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-iau-2026-12-22-sans-bensport';
+var VERSION = 'mts-iau-2026-12-22-lien-guide-epreuves';
 var PRECACHE = [
   "./",
   "a-propos.html",
