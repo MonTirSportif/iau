@@ -141,6 +141,8 @@
 document.addEventListener("click",function(e){var a=e.target.closest("a.back");if(!a)return;
 if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
+<script src="../../js/timer-commun.js?v=1"></script>
+<script>MTS_TIMER.init({ecran:'#mt-disp',temps:'#mt-time',cmd:'#mt-phase',boutons:document.getElementById('mt-go').parentNode,attr:'data-feu',etats:{r:'rouge',j:'jaune',v:'vert'},feux:0,lampes:'.mt-feux',plein:'#mt-fs',roles:{go:'#mt-go',pause:'#mt-pause',suite:'#mt-next',zero:'#mt-reset'},cessez:{oui:function(){MT_CESSEZ.oui();},non:function(){MT_CESSEZ.non();}}});</script>
 <script src="../../js/share.js?v=20261222verif"></script>
 <script>document.querySelectorAll(".yt").forEach(function(w){var b=w.querySelector(".yt-btn");if(!b||w.dataset.bound)return;w.dataset.bound=1;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+w.dataset.id+"?autoplay=1&rel=0";f.title="Vidéo";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;w.innerHTML="";w.appendChild(f);});});</script>
 <script src="../../js/nav.js?v=20261222b"></script>
@@ -188,25 +190,28 @@ function fmt(s){s=Math.max(0,Math.ceil(s));var h=Math.floor(s/3600),m=Math.floor
 function beep(n,len){if(!$('mt-son').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var t=ac.currentTime;for(var i=0;i<n;i++){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=1500;o.connect(g);g.connect(ac.destination);var s=t+i*((len||.6)+.35);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.5,s+.02);g.gain.setValueAtTime(.5,s+(len||.6));g.gain.exponentialRampToValueAtTime(.0001,s+(len||.6)+.05);o.start(s);o.stop(s+(len||.6)+.08);}}catch(e){}}
 function show(){var c=cfg();tm.textContent=fmt(st.phase==='idle'?(c.prep&&false?c.prep:c.t):st.left);
 disp.className='mt-disp '+(st.phase==='prep'?'':st.phase==='tir'?(st.left<=c.w?'warn':'go'):st.phase==='fin'?'':'idle');
-var f=st.phase==='prep'||st.phase==='fin'?'r':st.phase==='tir'?(st.left<=c.w?'j':'v'):'';['r','j','v'].forEach(function(k){disp.querySelector('.mt-feux .'+k).classList.toggle('on',f===k);});$('mt-feu').textContent=f==='r'?'Red light':f==='j'?'Yellow light':f==='v'?'Green light':'Lights off';
+var f=st.phase==='prep'||st.phase==='fin'?'r':st.phase==='tir'?(st.left<=c.w?'j':'v'):'';['r','j','v'].forEach(function(k){disp.querySelector('.mt-feux .'+k).classList.toggle('on',f===k);});disp.setAttribute('data-feu',f);$('mt-feu').textContent=f==='r'?'Red light':f==='j'?'Yellow light':f==='v'?'Green light':'Lights off';
 ph.textContent=st.phase==='prep'?'Preparation: take position, no shooting':st.phase==='tir'?(st.left<=c.w?'Time left: '+(c.w>=60?Math.round(c.w/60)+' min':c.w+' s'):'Start'):st.phase==='fin'?'End of shooting':st.phase==='res'?'Scoring: to the targets':(st.paused?'Pause':'Ready');
 inf.textContent=c.lab+' '+st.v+(+nIn.value>1&&mode.value.charAt(0)!=='m'||mode.value==='mp'?' / '+nIn.value:'');}
-function tick(){if(st.paused)return;st.left-=.25;var c=cfg();
-if(st.phase==='prep'&&st.left<=0){st.phase='tir';st.left=c.t;beep(1);speak('Start. '+dur(c.t)+'.');}
+var der=0;function TC(n,a){try{if(window.MTS_TIMER)MTS_TIMER[n](a);}catch(e){}}
+/* temps calé sur l’horloge de l’appareil : aucun décalage, même après une mise en veille */
+function tick(){var now=Date.now(),dt=(now-der)/1000;der=now;if(st.paused)return;st.left-=dt;var c=cfg();
+if(st.phase==='prep'&&st.left<=0){st.phase='tir';st.left+=c.t;beep(1);speak('Start. '+dur(c.t)+'.');}
 else if(st.phase==='tir'){if(c.w2&&!st.warned.a&&st.left<=c.w){st.warned.a=1;beep(1,.3);speak('Time left: '+dur(c.w));}if(c.w2&&!st.warned.b&&st.left<=c.w2){st.warned.b=1;beep(2,.3);speak('Time left: '+dur(c.w2));}if(!c.w2&&!st.warned.a&&st.left<=c.w){st.warned.a=1;speak('30 seconds left');}
 if($('mt-decompte').checked){if(!c.w2&&c.t>=120&&!st.warned.m&&st.left<=60&&st.left>59){st.warned.m=1;speak('One minute');}if(!st.warned.d&&st.left<=10&&st.left>9){st.warned.d=1;speak('10 seconds');}[5,4,3,2,1].forEach(function(s){if(!st.warned['s'+s]&&st.left<=s&&st.left>s-1){st.warned['s'+s]=1;speak(String(s));}});}
 if(st.left<=0){st.left=0;stop();if(c.prep){st.phase='fin';beep(2);speak('Stop shooting.');clearTimeout(st.resT);st.resT=setTimeout(function(){st.phase='res';beep(3);speak('Scoring. Go to the targets.');show();},6000);}else{st.phase='res';beep(3);speak('Stop shooting. Go to the targets.');}$('mt-go').textContent=st.v<+nIn.value?'Next end':'Start again';}}
 show();}
-function stop(){clearInterval(st.timer);st.timer=null;$('mt-pause').disabled=true;if(lock){try{lock.release();}catch(e){}lock=null;}}
+function stop(){clearInterval(st.timer);st.timer=null;$('mt-pause').disabled=true;TC('marche',false);TC('finCessez');}
 function start(){var c=cfg();clearTimeout(st.resT);if(st.phase==='fin'||st.phase==='res'){if(st.v>=+nIn.value){st.v=1;}else st.v++;}
 unlock();hush();st.warned={};st.paused=false;var lab=c.lab+' '+st.v;if(c.prep){st.phase='prep';st.left=c.prep;beep(2);speak(lab+'. Take position, no shooting.');}else{st.phase='tir';st.left=c.t;beep(1);speak(lab+'. Start. '+dur(c.t)+'.');}
-clearInterval(st.timer);st.timer=setInterval(tick,250);$('mt-pause').disabled=false;$('mt-pause').textContent='Pause';$('mt-go').textContent='Restart the end';
-try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){lock=l;}).catch(function(){});}catch(e){}show();}
+clearInterval(st.timer);der=Date.now();st.timer=setInterval(tick,200);$('mt-pause').disabled=false;$('mt-pause').textContent='Pause';$('mt-go').textContent='Restart the end';
+TC('marche',true);TC('pause',false);TC('finCessez');show();}
 function reset(){stop();hush();clearTimeout(st.resT);st.phase='idle';st.v=1;st.paused=false;$('mt-go').textContent='Start';show();}
 $('mt-go').onclick=start;$('mt-reset').onclick=reset;
 $('mt-next').onclick=function(){stop();clearTimeout(st.resT);if(st.v<+nIn.value)st.v++;st.phase='idle';$('mt-go').textContent='Start';show();};
-$('mt-pause').onclick=function(){st.paused=!st.paused;speak(st.paused?'Pause':'Resume');this.textContent=st.paused?'Resume':'Pause';show();};
-$('mt-fs').onclick=function(){try{if(document.fullscreenElement)document.exitFullscreen();else disp.requestFullscreen();}catch(e){}};
+$('mt-pause').onclick=function(){st.paused=!st.paused;TC('pause',st.paused);speak(st.paused?'Pause':'Resume');this.textContent=st.paused?'Resume':'Pause';show();};
+/* « Cessez le tir » : 4 signaux ou plus ; reprise : 1 signal (art. 321.3) */
+window.MT_CESSEZ={oui:function(){hush();if(st.timer){st.paused=true;TC('pause',true);$('mt-pause').disabled=true;}beep(5,.35);speak('Danger. Stop shooting. Stop shooting.');},non:function(){beep(1);speak('Shooting resumes');if(st.timer){st.paused=false;TC('pause',false);$('mt-pause').disabled=false;}show();}};
 mode.onchange=function(){libIn.disabled=mode.value!=='lib';$('mt-l1').hidden=mode.value!=='lib';nIn.value=mode.value==='m10'||mode.value==='mx'?1:mode.value==='m30'?2:mode.value==='ee'||mode.value==='es'||mode.value==='i3e'?2:mode.value==='mp'?5:mode.value==='fs'?20:10;$('mt-aide').textContent=AIDE[mode.value];caract();reset();};
 libIn.oninput=function(){show();caract();};nIn.oninput=show;$('mt-aide').textContent=AIDE.fe;caract();show();
 try{var q=new URLSearchParams(location.search).get('prog');if(q&&P[q]){mode.value=q;mode.onchange();}}catch(e){}

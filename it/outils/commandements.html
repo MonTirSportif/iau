@@ -183,6 +183,8 @@
 document.addEventListener("click",function(e){var a=e.target.closest("a.back");if(!a)return;
 if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
+<script src="../../js/timer-commun.js?v=1"></script>
+<script>MTS_TIMER.init({ecran:'#cm-disp',temps:'#cm-time',cmd:'#cm-cmd',boutons:document.getElementById('cm-go').parentNode,etats:{prep:'bleu',essai:'vert',pause:'bleu',charge:'bleu',tir:'vert',warn:'jaune',stop:'rouge',cible:'rouge'},plein:'#cm-fs',roles:{go:'#cm-go',pause:'#cm-pause',suite:'#cm-next',zero:'#cm-reset',stop:'#cm-danger'}});</script>
 <script src="../../js/share.js?v=20261222verif"></script>
 <script>document.querySelectorAll(".yt").forEach(function(w){var b=w.querySelector(".yt-btn");if(!b||w.dataset.bound)return;w.dataset.bound=1;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+w.dataset.id+"?autoplay=1&rel=0";f.title="Vidéo";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;w.innerHTML="";w.appendChild(f);});});</script>
 <script src="../../js/i18n-it.js?v=20261222b"></script>
@@ -242,22 +244,23 @@ say(p.say!==undefined?p.say:p.cmd);if($('cm-lire').checked&&p.k!=='tir'&&p.k!=='
 function endPhase(){var p=seq[i];if(p.end){say(p.end);sig('fin');}
 if(p.k==='tir'&&i===seq.length-1){finish(true);return;}var j=i+1;while(seq[j]&&seq[j].dur<=0&&seq[j].k!=='tir')j++;enter(j);}
 function finish(){stop();if(i>=0&&i<seq.length){say('Fine della finale');if($('cm-lire').checked)say('Recuperi i Suoi bersagli e i Suoi dardi.');setTimeout(function(){sig('recup');},1500);}i=seq.length;cmdE.textContent='Fine della finale';tmE.textContent='0:00';txE.textContent='La sequenza è terminata. Bravo!';inE.textContent='';disp.className='cm-disp stop';act.hidden=true;go.textContent='Ricomincia';nx.disabled=true;steps();avance();}
-function tick(){if(paused||i<0||i>=seq.length)return;left-=.25;var p=seq[i];
+var der=0;function TC(n,a){try{if(window.MTS_TIMER)MTS_TIMER[n](a);}catch(e){}}
+/* temps calé sur l’horloge de l’appareil : aucun décalage, même après une mise en veille */
+function tick(){var now=Date.now(),dt=(now-der)/1000;der=now;if(paused||i<0||i>=seq.length)return;left-=dt;var p=seq[i];
 (p.at||[]).forEach(function(a){if(!said[a[0]]&&left<=a[0]&&p.dur>a[0]){said[a[0]]=1;say(a[1]);if($('cm-lire').checked&&a[2])say(a[2]);beep(1,.2);}});
 if(p.k==='tir'&&$('cm-decompte').checked){[30,10,5,4,3,2,1].forEach(function(s){if(!said['t'+s]&&left<=s&&left>s-1){said['t'+s]=1;say(s>=10?s+' secondi':String(s));}});}
 if(p.k==='essai'&&$('cm-decompte').checked){[60].forEach(function(s){if(!said['e'+s]&&left<=s){said['e'+s]=1;say('Un minuto');}});}
-if(left<=0){endPhase();return;}show();}
-function stop(){clearInterval(timer);timer=null;pz.disabled=true;if(lock){try{lock.release();}catch(e){}lock=null;}}
-function start(){unlock();hush();seq=build();paused=false;clearInterval(timer);timer=setInterval(tick,250);pz.disabled=false;pz.textContent='Pausa';nx.disabled=false;go.textContent='Ricomincia';
-try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){lock=l;}).catch(function(){});}catch(e){}
+if(left<=0){var trop=left;endPhase();if(i<seq.length)left+=trop;return;}show();}
+function stop(){clearInterval(timer);timer=null;pz.disabled=true;TC('marche',false);}
+function start(){unlock();hush();seq=build();paused=false;clearInterval(timer);der=Date.now();timer=setInterval(tick,200);pz.disabled=false;pz.textContent='Pausa';nx.disabled=false;go.textContent='Ricomincia';
+TC('marche',true);TC('pause',false);
 barre();var d=+$('cm-debut').value,j=d<3?d:3;while(j<2&&seq[j].dur<=0)j++;enter(j);}
 function reset(){stop();hush();if(typeof danger!=='undefined'&&danger){danger=false;$('cm-danger').textContent='⚠ Pericolo: cessare il tiro';}seq=build();i=-1;paused=false;cmdE.textContent='Pronto';tmE.textContent=fmt([mn('cm-prep',10)*60,mn('cm-ess',10)*60,30,N('cm-charge',30,5)][+$('cm-debut').value]);txE.textContent='Prema Avvia per iniziare la sequenza.';inE.textContent='';disp.className='cm-disp';act.hidden=true;go.textContent='Avvia';nx.disabled=true;barre();stE.innerHTML=seq.filter(function(p){return p.step;}).map(function(p){return '<li>'+p.step+'</li>';}).join('');}
 go.onclick=start;$('cm-reset').onclick=reset;
 act.onclick=function(){if(i>=0&&i<seq.length)endPhase();};
 nx.onclick=function(){if(i>=0&&i<seq.length){var p=seq[i];if(p.end&&p.k!=='tir'){say(p.end);}if(p.k==='tir'&&i===seq.length-1){say('Stop');finish();return;}enter(i+1);}};
-var danger=false;$('cm-danger').onclick=function(){if(!danger){danger=true;paused=true;hush();sig('danger');say('Pericolo. Cessare il tiro. Cessare il tiro.');this.textContent='▶ Riprendere il tiro';disp.className='cm-disp stop';cmdE.textContent='PERICOLO — CESSARE IL TIRO';txE.textContent='Arresto immediato del tiro. Balestra disarmata, rivolta ai bersagli. Attenda il segnale di ripresa.';pz.disabled=true;}else{danger=false;sig('reprise');say('Ripresa del tiro');this.textContent='⚠ Pericolo: cessare il tiro';if(i>=0&&i<seq.length){paused=false;pz.disabled=false;pz.textContent='Pausa';show();}else{reset();}}};
-pz.onclick=function(){paused=!paused;this.textContent=paused?'Riprendi':'Pausa';try{paused?speechSynthesis.cancel():0;}catch(e){}show();};
-$('cm-fs').onclick=function(){try{if(document.fullscreenElement)document.exitFullscreen();else disp.requestFullscreen();}catch(e){}};
+var danger=false;$('cm-danger').onclick=function(){if(!danger){danger=true;paused=true;TC('pause',true);hush();sig('danger');say('Pericolo. Cessare il tiro. Cessare il tiro.');this.textContent='▶ Riprendere il tiro';disp.className='cm-disp stop';cmdE.textContent='PERICOLO — CESSARE IL TIRO';txE.textContent='Arresto immediato del tiro. Balestra disarmata, rivolta ai bersagli. Attenda il segnale di ripresa.';pz.disabled=true;}else{danger=false;sig('reprise');say('Ripresa del tiro');this.textContent='⚠ Pericolo: cessare il tiro';if(i>=0&&i<seq.length){paused=false;TC('pause',false);pz.disabled=false;pz.textContent='Pausa';show();}else{reset();}}};
+pz.onclick=function(){paused=!paused;TC('pause',paused);this.textContent=paused?'Riprendi':'Pausa';try{paused?speechSynthesis.cancel():0;}catch(e){}show();};
 var DISC={m10:{prep:10,ess:10,tir:50,n:16,charge:30,cible:30,elim:true,note:'Finale IAU (regola 218): 8 finalisti, 10 min di preparazione, 10 min di prove illimitate, poi 16 colpi in piedi, uno alla volta, 50 s ciascuno; eliminazioni dal 10° colpo.'},
 m30:{prep:10,ess:10,tir:50,n:16,charge:30,cible:30,elim:true,note:'Finale IAU (regola 218) a 30 m: stesso svolgimento dei 10 m, in piedi; una sola bandierina del vento.'},
 ent:{prep:3,ess:5,tir:50,n:8,charge:20,cible:20,elim:false,note:'Per allenarsi al ritmo della finale in meno di 25 minuti.'},
