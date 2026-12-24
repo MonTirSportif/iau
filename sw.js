@@ -1,6 +1,6 @@
 /* MonTirSportif – site Arbalète : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-iau-2026-12-24-mlaic6';
+var VERSION = 'mts-iau-2026-12-24-mlaic6-regl2';
 var PARTAGE = [
   "https://pistol.montirsportif.com/css/mts-commun.css",
   "https://pistol.montirsportif.com/js/footer-commun.js",
