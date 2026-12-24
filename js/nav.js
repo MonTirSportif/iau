@@ -371,7 +371,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
   ];
   /* Hors français : les sites traduits (dossiers en/, de/, es/, it/, pt/) d'abord, puis, sous un intertitre, ceux en français seulement.
      Un site nouvellement traduit s'ajoute dans TRADUIT. */
-  var TRADUIT = /^(guide|pistol|prep|rifle|sq|iau|secu)$/;
+  var TRADUIT = /^(guide|pistol|prep|rifle|sq|iau|secu|mlaic)$/;
   var SEP = ({ en: 'In French only', de: 'Nur auf Französisch', es: 'Solo en francés', it: 'Solo in francese', pt: 'Só em francês' })[GL] || '';
   if (SEP) S = S.filter(function (s) { return TRADUIT.test(s[0]); }).concat(S.filter(function (s) { return !TRADUIT.test(s[0]); }));
   function urlSite(id) { return 'https://' + id + '.montirsportif.com/' + (SEP && TRADUIT.test(id) ? GL + '/' : ''); }

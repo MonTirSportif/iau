@@ -1,6 +1,6 @@
 /* MonTirSportif – site Arbalète : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-iau-2026-12-24-mlaic';
+var VERSION = 'mts-iau-2026-12-24-mlaic6';
 var PARTAGE = [
   "https://pistol.montirsportif.com/css/mts-commun.css",
   "https://pistol.montirsportif.com/js/footer-commun.js",
@@ -58,7 +58,7 @@ var PRECACHE = PARTAGE.concat([
   "img/picto-arbalete.webp",
   "js/listen.js?v=20261212iau",
   "js/compte-sync.js?v=20261221",
-  "js/nav.js?v=20261224mlaic",
+  "js/nav.js?v=20261224mlaic6",
   "js/search.js?v=20261222verif",
   "js/share.js?v=20261222verif",
   "js/search-index.js",
